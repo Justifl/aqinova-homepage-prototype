@@ -102,111 +102,243 @@ html.is-inner, html.is-inner body{scroll-snap-type:none !important;}
 
 </style>
 
-<style id="aq-enhance-css">
+<style id="aq-hero-css">
 /* ============================================================
-   AiQiNova 增量增强层 · 只做提升，不改结构/配色/内容
-   复用线上已有 token: --navy #0D1B2A / --gold #D4A853 / --bg-main
+   第一屏 Hero 重做 · navy+gold 工业风 · 可交互 · 大气
+   仅替换 .aqh-hero 第一屏，页面其余分节不动
    ============================================================ */
 
-/* ---- 1. Hero 背景：克制的金/蓝微粒 + 缓慢漂移（在现有渐变+图片之上，纯装饰） ---- */
-.aqh-hero::after{
+/* 让 hero 撑满并可承载新的双栏 */
+.aqh-hero{
+  position:relative;
+  min-height:100vh;
+  background:
+    radial-gradient(120% 90% at 78% 30%, rgba(212,168,83,.10) 0%, transparent 55%),
+    radial-gradient(90% 80% at 15% 80%, rgba(29,52,80,.55) 0%, transparent 60%),
+    linear-gradient(100deg,#0a121d 0%, #0D1B2A 45%, #091523 100%);
+  overflow:hidden;
+}
+/* 保留原 media 图片作为极淡底纹（不喧宾夺主） */
+.aqh-hero .aqh-hero-media{ opacity:.16; }
+.aqh-hero .aqh-hero-media img{ object-position:center; }
+
+/* 细网格底纹（工业蓝图感） */
+.aqh-hero .aqh-hero-media::before{
   content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
   background-image:
-    radial-gradient(1.5px 1.5px at 20% 30%, rgba(212,168,83,.55), transparent 60%),
-    radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,.4), transparent 60%),
-    radial-gradient(1.5px 1.5px at 85% 60%, rgba(212,168,83,.4), transparent 60%),
-    radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,.3), transparent 60%),
-    radial-gradient(1.2px 1.2px at 10% 80%, rgba(212,168,83,.45), transparent 60%);
-  background-size: 240px 240px, 180px 180px, 300px 300px, 220px 220px, 260px 260px;
-  animation: aqDrift 26s linear infinite;
-  opacity:.7;
-}
-@keyframes aqDrift{
-  from{ transform:translate3d(0,0,0); }
-  to{ transform:translate3d(-40px,-30px,0); }
-}
-/* 尊重减少动态偏好 */
-@media (prefers-reduced-motion: reduce){
-  .aqh-hero::after{ animation:none; }
+    linear-gradient(rgba(212,168,83,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,168,83,.06) 1px, transparent 1px);
+  background-size:56px 56px;
+  mask-image: radial-gradient(ellipse at 60% 40%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 60% 40%, black 20%, transparent 75%);
 }
 
-/* ---- 2. 卡片悬浮微提升（沿用现有 gold 描边语言，加顺滑过渡） ---- */
-.aqh-fs-card,
-.aqh-feat-card,
-.aqh-ind-tile,
-.aqh-cluster-tile,
-.aqh-svctile,
-.aqh-case-card,
-.aqh-commit-card{
-  transition: transform .28s cubic-bezier(.2,.7,.3,1), box-shadow .28s, border-color .28s;
-  will-change: transform;
+/* ---- 双栏布局 ---- */
+.aqh-hero-inner{
+  position:relative; z-index:3;
+  display:grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap:48px;
+  align-items:center;
+  max-width:1240px; margin:0 auto;
+  width:100%;
+  max-width:100%;
+  padding: 96px 48px 72px;
 }
-.aqh-fs-card:hover,
-.aqh-feat-card:hover,
-.aqh-ind-tile:hover,
-.aqh-cluster-tile:hover,
-.aqh-svctile:hover,
-.aqh-case-card:hover,
-.aqh-commit-card:hover{
-  transform: translateY(-4px);
-  box-shadow: 0 14px 34px rgba(13,27,42,.12), 0 2px 8px rgba(13,27,42,.06);
+.aqh-hero-inner .aqh-eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:12px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:18px;
+}
+.aqh-hero-inner .aqh-eyebrow::before{
+  content:""; width:28px; height:2px; background:var(--gold);
 }
 
-/* ---- 3. 滚动渐入（给主要分节内的直接子卡片加，进视口浮现） ---- */
-.aq-enh-reveal{
+/* 左栏大标题 */
+.aqh-hero h1{
+  font-size:clamp(38px,4.6vw,62px);
+  line-height:1.04;
+  color:#fff;
+  margin:0; font-weight:800; letter-spacing:-1.5px;
+}
+.aqh-hero h1 em{ font-style:normal; color:var(--gold); }
+.aqh-hero h1 .aq-line{ display:block; }
+.aqh-hero h1 .aq-ghost{
+  color:transparent;
+  -webkit-text-stroke:1.5px rgba(212,168,83,.55);
+}
+.aqh-hero-sub{
+  font-size:18px; color:rgba(255,255,255,.86);
+  margin:22px 0 0; line-height:1.6; max-width:560px;
+}
+.aqh-hero-sub b{ color:#fff; font-weight:700; }
+
+/* 左栏 CTA 行 */
+.aq-hero-ctas{
+  display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+  margin-top:30px;
+}
+.aq-btn-gold{
+  display:inline-flex; align-items:center; gap:10px;
+  background:linear-gradient(135deg,#e8c97a,#d4a853 60%,#b8923f);
+  color:#0d1b2a; font-weight:800; font-size:15px; letter-spacing:.02em;
+  padding:15px 28px; border:0; border-radius:10px; text-decoration:none;
+  box-shadow:0 8px 24px rgba(212,168,83,.28);
+  transition: transform .2s, box-shadow .2s;
+}
+.aq-btn-gold:hover{ transform:translateY(-2px); box-shadow:0 12px 30px rgba(212,168,83,.4); color:#0d1b2a; }
+.aq-btn-ghost{
+  display:inline-flex; align-items:center; gap:10px;
+  background:rgba(255,255,255,.06); color:#fff;
+  font-weight:700; font-size:15px; padding:15px 26px; border-radius:10px;
+  border:1px solid rgba(255,255,255,.22); text-decoration:none;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.aq-btn-ghost:hover{ border-color:var(--gold); color:var(--gold); background:rgba(212,168,83,.08); }
+
+/* 左栏信任条（小数据） */
+.aq-hero-trust{
+  display:flex; gap:34px; margin-top:38px; padding-top:26px;
+  border-top:1px solid rgba(255,255,255,.12); flex-wrap:wrap;
+}
+.aq-trust-item .aq-t-num{
+  font-size:30px; font-weight:800; color:#fff; line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.aq-trust-item .aq-t-num .aq-t-suf{ color:var(--gold); font-size:20px; }
+.aq-trust-item .aq-t-lab{
+  font-size:11.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color:rgba(255,255,255,.6); margin-top:6px;
+}
+
+/* ---- 右栏：可交互面板 ---- */
+.aq-hero-panel{
+  position:relative; z-index:3;
+  background:linear-gradient(160deg, rgba(20,40,62,.6), rgba(9,21,35,.55));
+  border:1px solid rgba(212,168,83,.22);
+  border-radius:18px;
+  padding:22px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 30px 80px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.aq-panel-head{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:16px;
+}
+.aq-panel-title{
+  font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--gold);
+}
+.aq-panel-live{
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  color:rgba(255,255,255,.7);
+}
+.aq-panel-live .aq-dot{
+  width:7px; height:7px; border-radius:50%; background:#38d39f;
+  box-shadow:0 0 0 0 rgba(56,211,159,.6);
+  animation: aqPulse 1.8s infinite;
+}
+@keyframes aqPulse{
+  0%{ box-shadow:0 0 0 0 rgba(56,211,159,.6); }
+  70%{ box-shadow:0 0 0 8px rgba(56,211,159,0); }
+  100%{ box-shadow:0 0 0 0 rgba(56,211,159,0); }
+}
+
+/* 品类网格（鼠标驱动 3D 倾斜 + 高亮） */
+.aq-cat-grid{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:12px;
+  perspective:800px;
+}
+.aq-cat{
+  position:relative;
+  display:flex; align-items:center; gap:12px;
+  background:rgba(13,27,42,.5);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:12px; padding:14px;
+  cursor:pointer;
+  transition: transform .25s cubic-bezier(.2,.7,.3,1), border-color .25s, background .25s, box-shadow .25s;
+  transform-style:preserve-3d;
+}
+.aq-cat:hover{
+  border-color:rgba(212,168,83,.6);
+  background:rgba(212,168,83,.08);
+  transform: translateZ(14px) translateY(-3px);
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+}
+.aq-cat-ico{
+  flex:0 0 auto; width:40px; height:40px; border-radius:10px;
+  display:grid; place-items:center;
+  background:rgba(212,168,83,.12);
+  stroke:var(--gold); fill:none; stroke-width:1.6;
+  transition: transform .25s;
+}
+.aq-cat:hover .aq-cat-ico{ transform: scale(1.08) rotate(-3deg); }
+.aq-cat-ico svg{ width:22px; height:22px; }
+.aq-cat-txt b{
+  display:block; font-size:13.5px; font-weight:800; color:#fff; line-height:1.2;
+}
+.aq-cat-txt span{
+  display:block; font-size:11px; color:rgba(255,255,255,.6); margin-top:2px;
+  font-family:'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* 面板底部：实时滚动"询盘/装柜" ticker */
+.aq-panel-foot{
+  margin-top:16px; padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.08);
+  overflow:hidden; position:relative; height:22px;
+}
+.aq-ticker{
+  display:flex; gap:40px; white-space:nowrap;
+  animation: aqTick 22s linear infinite;
+  font-size:12px; color:rgba(255,255,255,.72);
+  font-family:'JetBrains Mono', ui-monospace, monospace;
+}
+.aq-ticker b{ color:var(--gold); font-weight:700; }
+@keyframes aqTick{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+/* 鼠标跟随的高光光斑（整个 hero） */
+.aq-hero-glow{
+  position:absolute; z-index:2; pointer-events:none;
+  width:520px; height:520px; border-radius:50%;
+  background: radial-gradient(circle, rgba(212,168,83,.16), transparent 65%);
+  transform: translate(-50%,-50%);
+  transition: opacity .3s;
   opacity:0;
-  transform: translateY(18px);
-  transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.3,1);
 }
-.aq-enh-reveal.aq-enh-in{
-  opacity:1;
-  transform: translateY(0);
+.aqh-hero:hover .aq-hero-glow{ opacity:1; }
+
+/* 滚动提示 */
+.aq-scroll-hint{
+  position:absolute; left:50%; bottom:26px; transform:translateX(-50%);
+  z-index:4; display:flex; flex-direction:column; align-items:center; gap:6px;
+  color:rgba(255,255,255,.5); font-size:10.5px; font-weight:700;
+  letter-spacing:.2em; text-transform:uppercase;
+}
+.aq-scroll-hint .aq-mouse{
+  width:22px; height:34px; border:1.5px solid rgba(255,255,255,.4);
+  border-radius:11px; position:relative;
+}
+.aq-scroll-hint .aq-mouse::after{
+  content:""; position:absolute; left:50%; top:6px; transform:translateX(-50%);
+  width:3px; height:6px; border-radius:2px; background:var(--gold);
+  animation: aqWheel 1.6s infinite;
+}
+@keyframes aqWheel{ 0%{opacity:1; transform:translate(-50%,0);} 100%{opacity:0; transform:translate(-50%,10px);} }
+
+/* ---- 响应式 ---- */
+@media (max-width: 980px){
+  .aqh-hero-inner{ grid-template-columns:1fr; padding:80px 22px 90px; gap:32px; }
+  .aqh-hero .aqh-hero-media{ opacity:.12; }
 }
 @media (prefers-reduced-motion: reduce){
-  .aq-enh-reveal{ opacity:1; transform:none; transition:none; }
+  .aqh-hero .aqh-hero-media::before{ animation:none; }
+  .aq-panel-live .aq-dot{ animation:none; }
+  .aq-ticker{ animation:none; }
+  .aq-scroll-hint .aq-mouse::after{ animation:none; }
 }
-
-/* ---- 4. 按钮/CTA 微交互（gold 渐变按钮加轻按压反馈） ---- */
-.aqh-hero-search button,
-.aqh-cta-band a,
-.aqh-fs-get,
-.aqh-fv-more{
-  transition: transform .15s ease, box-shadow .2s, opacity .2s;
-}
-.aqh-hero-search button:hover{ transform: translateY(-1px); box-shadow:0 6px 18px rgba(212,168,83,.35); }
-.aqh-hero-search button:active{ transform: translateY(0); }
-
-/* ---- 5. 分类卡图片轻微缩放（现有 aqh-fc-img，hover 放大一点） ---- */
-.aqh-feat-card .aqh-fc-img img,
-.aqh-fc-img img{
-  transition: transform .5s cubic-bezier(.2,.7,.3,1);
-}
-.aqh-feat-card:hover .aqh-fc-img img,
-.aqh-feat-card:hover .aqh-fc-img img{
-  transform: scale(1.05);
-}
-
-/* ---- 6. 案例卡 gold 左边线加粗过渡（现有 --gold 左线） ---- */
-.aqh-case-vol{
-  transition: padding .25s, border-color .25s;
-}
-.aqh-case-card:hover .aqh-case-vol{
-  border-left-width: 3px;
-}
-
-/* ---- 7. FAQ 手风琴展开更顺滑（线上已用 details，加过渡） ---- */
-.aqh-faq-item{ transition: background .2s, border-color .2s; }
-
-/* ---- 8. 导航栏滚动后加投影（不影响现有配色） ---- */
-.site-header.aq-head{
-  transition: box-shadow .3s, background .3s;
-}
-.site-header.aq-head.aq-enh-scrolled{
-  box-shadow: 0 6px 24px rgba(13,27,42,.10);
-}
-
-/* ---- 9. 分节标题小下划线扫入（gold 强调，克制） ---- */
-.aqh-section-title{ position:relative; }
 
 </style>
 </head>
@@ -1174,78 +1306,136 @@ window.aqTs=function(cb){if(tok&&(Date.now()-tokAt)<200000){cb(tok);return;}if(t
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=aqTsOnload" async defer></script>
 <script nonce="CTMExJgRPWNlcl5zck5yaV2Eq9i4teAn">(function(){function Fn(a){a=a||0;if(a<1024)return a+" B";if(a<1048576)return(a/1024).toFixed(1)+" KB";return(a/1048576).toFixed(2)+" MB";}function Td(fd){var t=0;fd.forEach(function(v){if(v instanceof File)t+=v.size;});return t;}
 window.aqUploader=(function(){var box,bar,info,xhr=null,lastLoaded=0,lastTick=0,tickTimer=null,totalSize=0,optsRef=null,aborted=false,active=false;function ensure(){if(box)return;box=document.createElement("div");box.id="aq-upld";box.style.cssText="position:fixed;right:18px;bottom:18px;width:320px;max-width:calc(100vw-36px);background:#fff;border:1px solid #DCE2EA;border-radius:8px;box-shadow:0 12px 32px rgba(13,27,42,.18);padding:14px 16px;z-index:2147483647;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,Arial,sans-serif;font-size:13px;color:#0D1B2A;display:none;transition:opacity .25s;opacity:0;";box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="font-weight:700;">Uploading…</div><button id="aq-upld-x" type="button" style="background:none;border:none;color:#8FA3BA;cursor:pointer;font-size:18px;line-height:1;padding:0 4px;" aria-label="Hide progress">×</button></div><div style="background:#EEF2F7;border-radius:4px;height:10px;overflow:hidden;margin-bottom:8px;"><div id="aq-upld-bar" style="width:0;height:100%;background:linear-gradient(90deg,#D4A853,#E8C98B);transition:width .2s ease;"></div></div><div id="aq-upld-info" style="font-size:12px;color:#5B6472;line-height:1.45;"></div>';document.body.appendChild(box);bar=document.getElementById("aq-upld-bar");info=document.getElementById("aq-upld-info");document.getElementById("aq-upld-x").addEventListener("click",function(){hide();});}function show(){ensure();box.style.display="block";requestAnimationFrame(function(){box.style.opacity="1";});}function hide(){if(!box)return;box.style.opacity="0";setTimeout(function(){box.style.display="none";},250);}function done(){clearInterval(tickTimer);tickTimer=null;hide();xhr=null;optsRef=null;aborted=false;active=false;}function finishFail(msg){if(optsRef&&optsRef.onFail)optsRef.onFail(msg||"Upload failed");done();}function tick(){if(!xhr||!active)return;var now=Date.now(),delta=now-lastTick;if(delta<200)return;lastTick=now;var loaded=0;try{loaded=xhr.upload.loaded||0;}catch(e){return;}lastLoaded=loaded;var kb=delta>0?(loaded-lastLoaded)/1024/(delta/1000):0;if(info)info.textContent=Fn(loaded)+" / "+Fn(totalSize)+" · "+kb.toFixed(0)+" KB/s";}function send(url,fd,opts){var o=opts||{};var need=Td(fd)>30*1024;optsRef=o;aborted=false;active=true;xhr=new XMLHttpRequest();xhr.open("POST",url,true);if(need)show();lastLoaded=lastTick=Date.now();totalSize=0;tickTimer=setInterval(tick,300);xhr.upload.onprogress=function(e){if(!active)return;if(e.lengthComputable){totalSize=totalSize||e.total;var pct=Math.round(e.loaded/e.total*100);if(bar)bar.style.width=pct+"%";var now=Date.now(),delta=now-lastTick;var kb=0;if(delta>=200){kb=(e.loaded-lastLoaded)/1024/(delta/1000);lastLoaded=e.loaded;lastTick=now;}else{lastLoaded=e.loaded;}if(info)info.textContent=Fn(e.loaded)+" / "+Fn(e.total)+(delta>=200?" · "+kb.toFixed(0)+" KB/s":"");if(o.onProgress)o.onProgress(pct,e.total);}else{if(info)info.textContent=Fn(e.loaded);}};xhr.onload=function(){if(aborted){done();return;}try{var body=JSON.parse(xhr.responseText);if(xhr.status>=200&&xhr.status<300){if(o.onDone)o.onDone(body);}else{finishFail((body&&body.error)||("Server error "+xhr.status));}}catch(e){finishFail("Invalid server response");}done();};xhr.onerror=function(){if(aborted){done();return;}finishFail("Network error");done();};xhr.onabort=function(){if(!aborted){finishFail("Upload cancelled by user");}done();};xhr.ontimeout=function(){if(aborted){done();return;}finishFail("Upload timed out");done();};if(o.timeout)xhr.timeout=o.timeout;if(o.headers){for(var h in o.headers){if(o.headers.hasOwnProperty(h))xhr.setRequestHeader(h,o.headers[h]);}}try{xhr.send(fd);}catch(e){finishFail("Upload failed: "+(e.message||""));done();}}function cancel(){if(!xhr||!active)return;aborted=true;try{xhr.onload=null;xhr.onerror=null;xhr.ontimeout=null;xhr.abort();}catch(e){}finishFail("Upload cancelled");}return{send:send,cancel:cancel,active:function(){return active;}};})();})();</script>
-<script id="aq-enhance-js">
-/* ============================================================
-   AiQiNova 增量增强 JS · 滚动渐入 + 导航投影 + Hero 视差
-   不改动现有 DOM 结构/内容，只叠加行为层
-   ============================================================ */
+<script id="aq-hero-js">
+/* 第一屏 Hero 重做 · 运行时重建 .aqh-hero-inner，其余分节不动 */
 (function(){
   "use strict";
+  var hero = document.querySelector('.aqh-hero');
+  if(!hero) return;
+
+  // ---- 图标（内联 SVG，stroke=currentColor 由容器控制）----
+  var ico = {
+    glove:'<svg viewBox="0 0 24 24"><path d="M8 11V5a2 2 0 0 1 4 0v6M12 11V4a2 2 0 0 1 4 0v7M16 11V6a2 2 0 0 1 4 0v8a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-3a2 2 0 0 1 4 0"/></svg>',
+    eye:'<svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    helmet:'<svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0M2 15h20v3H2zM9 7V5a3 3 0 0 1 6 0v2"/></svg>',
+    vest:'<svg viewBox="0 0 24 24"><path d="M8 3l4 2 4-2 4 3-2 4v9a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-9L4 6l4-3z"/><path d="M12 5v16M9 12h6"/></svg>',
+    harness:'<svg viewBox="0 0 24 24"><path d="M12 2v6M8 8h8l-1 6H9l-1-6zM12 14v6M9 20h6M4 4l3 3M20 4l-3 3"/></svg>',
+    wheel:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>'
+  };
+
+  var cats = [
+    {k:'glove',   t:'Hand Protection',   s:'EN 388'},
+    {k:'eye',     t:'Eye & Face',        s:'ANSI Z87.1'},
+    {k:'helmet',  t:'Head Protection',   s:'AS/NZS 1801'},
+    {k:'vest',    t:'Hi-Vis & FR',       s:'EN ISO 20471'},
+    {k:'harness', t:'Fall Protection',   s:'EN 361'},
+    {k:'wheel',   t:'Cutting Wheels',    s:'EN 12413'}
+  ];
+
+  var tickerItems = [
+    '<b>DE</b> Cut-resistant gloves · consolidated',
+    '<b>AE</b> FR coveralls · oil & gas',
+    '<b>AU</b> Helmets & harnesses · mining',
+    '<b>SA</b> SABER-ready documentation',
+    '<b>US</b> Safety glasses · private label'
+  ];
+
+  var catHTML = cats.map(function(c){
+    return '<div class="aq-cat" tabindex="0" aria-label="'+c.t+'">'
+      + '<div class="aq-cat-ico">'+ico[c.k]+'</div>'
+      + '<div class="aq-cat-txt"><b>'+c.t+'</b><span>'+c.s+'</span></div>'
+      + '</div>';
+  }).join('');
+
+  var tickHTML = (tickerItems.concat(tickerItems)).map(function(t){
+    return '<span>'+t+'</span>';
+  }).join('');
+
+  var inner = document.createElement('div');
+  inner.className = 'aqh-hero-inner';
+  inner.innerHTML =
+    '<div class="aq-hero-left">'
+      +'<span class="aqh-eyebrow">Integrated PPE Supply Partner · China</span>'
+      +'<h1>'
+        +'<span class="aq-line">One Partner.</span>'
+        +'<span class="aq-line aq-ghost">Every</span>'
+        +'<span class="aq-line"><em>Protection.</em></span>'
+      +'</h1>'
+      +'<p class="aqh-hero-sub">We source industrial <b>PPE &amp; safety gear</b> from Northern China&rsquo;s manufacturing belt &mdash; matched to your market&rsquo;s standards, consolidated into one shipment, delivered with documents. <b>Trial orders welcome.</b></p>'
+      +'<div class="aq-hero-ctas">'
+        +'<a class="aq-btn-gold" href="#cta">Get a Fast Quote'
+          +'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>'
+        +'</a>'
+        +'<a class="aq-btn-ghost" href="#featured">Browse Categories</a>'
+      +'</div>'
+      +'<div class="aq-hero-trust">'
+        +'<div class="aq-trust-item"><div class="aq-t-num" data-count="6">0<span class="aq-t-suf">+</span></div><div class="aq-t-lab">Product Categories</div></div>'
+        +'<div class="aq-trust-item"><div class="aq-t-num" data-count="9">0<span class="aq-t-suf"></span></div><div class="aq-t-lab">Sourcing Services</div></div>'
+        +'<div class="aq-trust-item"><div class="aq-t-num" data-count="30">0<span class="aq-t-suf">-Day</span></div><div class="aq-t-lab">Quality Guarantee</div></div>'
+      +'</div>'
+    +'</div>'
+    +'<div class="aq-hero-panel">'
+      +'<div class="aq-panel-head">'
+        +'<span class="aq-panel-title">What We Source</span>'
+        +'<span class="aq-panel-live"><span class="aq-dot"></span>Live from North China</span>'
+      +'</div>'
+      +'<div class="aq-cat-grid">'+catHTML+'</div>'
+      +'<div class="aq-panel-foot"><div class="aq-ticker">'+tickHTML+'</div></div>'
+    +'</div>';
+
+  // 移除旧的 inner 与旋转 badge，插入新结构
+  var oldInner = hero.querySelector('.aqh-hero-inner');
+  var oldBadge = hero.querySelector('.aqh-hero-badge');
+  if(oldInner) oldInner.remove();
+  if(oldBadge) oldBadge.remove();
+  hero.appendChild(inner);
+
+  // 鼠标跟随光斑
+  var glow = document.createElement('div');
+  glow.className='aq-hero-glow';
+  hero.appendChild(glow);
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---- 1. 导航滚动投影 ---- */
-  var header = document.querySelector('.site-header.aq-head');
-  if(header){
-    var onScroll = function(){
-      header.classList.toggle('aq-enh-scrolled', window.scrollY > 30);
-    };
-    window.addEventListener('scroll', onScroll, {passive:true});
-    onScroll();
-  }
-
-  /* ---- 2. 滚动渐入：挑选各分节里的卡片，加 aq-enh-reveal ---- */
-  if(!reduce && 'IntersectionObserver' in window){
-    // 目标选择器：现有卡片类，逐个加 reveal（不改结构，只加 class）
-    var cardSelectors = [
-      '.aqh-feat-card',
-      '.aqh-fs-card',
-      '.aqh-ind-tile',
-      '.aqh-cluster-tile',
-      '.aqh-svctile',
-      '.aqh-case-card',
-      '.aqh-commit-card',
-      '.aqh-fv-step',
-      '.aqh-faq-item'
-    ].join(',');
-
-    var cards = document.querySelectorAll(cardSelectors);
-    var staggerIdx = 0;
-    cards.forEach(function(el){
-      el.classList.add('aq-enh-reveal');
-      // 轻微错峰：按索引给不同延迟（取模避免过大）
-      el.style.transitionDelay = (staggerIdx % 6) * 60 + 'ms';
-      staggerIdx++;
-    });
-
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          entry.target.classList.add('aq-enh-in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-    cards.forEach(function(el){ io.observe(el); });
-  }
-
-  /* ---- 3. Hero 背景图轻微视差（克制，向下滚动时背景缓移） ---- */
   if(!reduce){
-    var heroMedia = document.querySelector('.aqh-hero-media');
-    var hero = document.querySelector('.aqh-hero');
-    if(heroMedia && hero){
-      var raf = null;
-      var parallax = function(){
-        var rect = hero.getBoundingClientRect();
-        var progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
-        heroMedia.style.transform = 'translateY(' + (progress * 30) + 'px) scale(1.04)';
-        raf = null;
-      };
-      window.addEventListener('scroll', function(){
-        if(!raf){ raf = requestAnimationFrame(parallax); }
-      }, {passive:true});
-      parallax();
-    }
+    hero.addEventListener('mousemove', function(e){
+      var r = hero.getBoundingClientRect();
+      glow.style.left = (e.clientX - r.left) + 'px';
+      glow.style.top  = (e.clientY - r.top)  + 'px';
+    });
+  }
+
+  // 数字滚动计数
+  var nums = inner.querySelectorAll('.aq-t-num[data-count]');
+  var counted = false;
+  var runCount = function(){
+    if(counted) return; counted = true;
+    nums.forEach(function(el){
+      var target = parseInt(el.getAttribute('data-count'),10);
+      var sufEl = el.querySelector('.aq-t-suf');
+      var suf = sufEl ? sufEl.textContent : '';
+      var cur = 0; var step = Math.ceil(target/36);
+      var t = setInterval(function(){
+        cur += step;
+        if(cur>=target){ cur=target; clearInterval(t); }
+        el.innerHTML = cur + '<span class="aq-t-suf">'+suf+'</span>';
+      },28);
+    });
+  };
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ runCount(); io.disconnect(); } }); },{threshold:.4});
+    io.observe(inner.querySelector('.aq-hero-trust'));
+  } else { runCount(); }
+
+  // 品类卡：鼠标驱动轻微 3D 倾斜（在 hover 抬升之上叠加）
+  if(!reduce){
+    inner.querySelectorAll('.aq-cat').forEach(function(card){
+      card.addEventListener('mousemove', function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left)/r.width - .5;
+        var y = (e.clientY - r.top)/r.height - .5;
+        card.style.transform = 'rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateZ(14px) translateY(-3px)';
+      });
+      card.addEventListener('mouseleave', function(){ card.style.transform=''; });
+    });
   }
 })();
 
