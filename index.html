@@ -103,152 +103,154 @@ html.is-inner, html.is-inner body{scroll-snap-type:none !important;}
 </style>
 
 <style id="aq-hero-css">
-/* ============================================================
-   第一屏 Hero 重做 · 独立 aqx- 命名空间，隔离主题 CSS
-   navy+gold 工业风 · 双栏 · 可交互
-   ============================================================ */
-
-/* 隔离区：主题对 .aqh-hero-inner 的规则全部失效 */
-.aqh-hero.aqx-active{ position:relative; }
-.aqh-hero.aqx-active .aqh-hero-media{ opacity:.14; }
+/* 第一屏 v3 · 真实实拍图 + navy/gold + PPE 警示纹 */
+.aqh-hero.aqx-active{
+  position:relative; overflow:hidden;
+  background:var(--navy,#0D1B2A);
+}
+.aqh-hero.aqx-active .aqh-container{
+  display:block !important; padding:0 !important; max-width:none !important; width:100% !important;
+}
 .aqh-hero.aqx-active .aqh-hero-badge{ display:none !important; }
 
-/* 容器：完全自控定位，不受主题 max-width/absolute 影响 */
-.aqh-hero.aqx-active .aqh-container{
-  display:block !important;
-  padding:0 !important;
-  max-width:none !important;
-  width:100% !important;
+/* 全屏工厂大图打底 */
+.aqx-bg{
+  position:absolute; inset:0; z-index:0;
+  background:url("https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-factory.jpg.webp") center/cover no-repeat;
+  filter:saturate(1.05) contrast(1.04) brightness(.62);
+  transform:scale(1.06);
+  animation:aqxBg 30s ease-in-out infinite alternate;
 }
+@keyframes aqxBg{ from{transform:scale(1.06) translate(0,0);} to{transform:scale(1.12) translate(-14px,-10px);} }
+/* navy 压暗层，保证左侧文字可读 */
+.aqx-scrim{
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:
+    linear-gradient(100deg, rgba(9,21,35,.92) 0%, rgba(13,27,42,.78) 42%, rgba(13,27,42,.42) 72%, rgba(9,21,35,.6) 100%),
+    linear-gradient(to top, rgba(9,21,35,.95) 0%, transparent 38%);
+}
+
+/* PPE 黄黑警示纹（右侧竖条 + 底部分隔） */
+.aqx-hazard{
+  position:absolute; top:0; right:0; bottom:0; width:14px; z-index:3;
+  background:repeating-linear-gradient(-45deg,#D4A853 0 16px,#0D1B2A 16px 32px);
+  opacity:.9;
+}
+.aqx-hazard-top{
+  position:absolute; top:0; left:0; right:0; height:8px; z-index:3;
+  background:repeating-linear-gradient(-45deg,#D4A853 0 18px,#0D1B2A 18px 36px);
+  opacity:.85;
+}
+
 .aqx-wrap{
   position:relative; z-index:5;
-  flex:0 0 auto;
-  width:100% !important;
-  max-width:1240px !important;
-  margin-left:auto !important; margin-right:auto !important;
   display:grid !important;
-  grid-template-columns: 1.02fr 0.98fr !important;
-  gap:44px;
-  align-items:center;
-  width:100%;
-  max-width:1240px;
-  margin:0 auto;
-  padding: 104px 48px 84px;
-  box-sizing:border-box;
-  background:none; border:0;
+  grid-template-columns: 1.05fr 0.95fr !important;
+  gap:48px; align-items:center;
+  width:100% !important; max-width:1240px !important;
+  margin-left:auto !important; margin-right:auto !important;
+  padding:120px 48px 96px;
+  box-sizing:border-box; flex:0 0 auto;
 }
-.aqx-wrap a{ color:inherit; }
-.aqx-wrap a:hover{ color:inherit; }
-.aqx-wrap *, .aqx-wrap *::before, .aqx-wrap *::after{ box-sizing:border-box; }
+.aqx-wrap *{ box-sizing:border-box; }
 
 /* ---- 左栏 ---- */
-.aqx-left{ min-width:0; }
 .aqx-eyebrow{
   display:inline-flex; align-items:center; gap:10px;
-  font-size:12px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
-  color:var(--gold,#D4A853); margin-bottom:18px;
+  font-size:12px; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--gold,#D4A853); margin-bottom:20px;
 }
-.aqx-eyebrow::before{ content:""; width:28px; height:2px; background:var(--gold,#D4A853); }
+.aqx-eyebrow::before{ content:""; width:30px; height:2px; background:var(--gold,#D4A853); }
 .aqx-h1{
   font-family:'Inter',system-ui,sans-serif;
-  font-size:clamp(38px,4.6vw,62px);
-  line-height:1.04; color:#fff; margin:0;
-  font-weight:800; letter-spacing:-1.5px;
-  text-shadow:none;
+  font-size:clamp(40px,5vw,66px); line-height:1.02; color:#fff;
+  margin:0; font-weight:800; letter-spacing:-2px; text-shadow:0 2px 24px rgba(0,0,0,.4);
 }
 .aqx-h1 .aqx-line{ display:block; }
-.aqx-h1 .aqx-ghost{ color:transparent; -webkit-text-stroke:1.5px rgba(212,168,83,.55); }
 .aqx-h1 em{ font-style:normal; color:var(--gold,#D4A853); }
-.aqx-sub{
-  font-size:18px; color:rgba(255,255,255,.86);
-  margin:22px 0 0; line-height:1.6; max-width:560px;
-}
+.aqx-h1 .aqx-ghost{ color:transparent; -webkit-text-stroke:1.5px rgba(212,168,83,.6); }
+.aqx-sub{ font-size:18px; color:rgba(255,255,255,.9); margin:22px 0 0; line-height:1.65; max-width:540px; text-shadow:0 1px 12px rgba(0,0,0,.3); }
 .aqx-sub b{ color:#fff; font-weight:700; }
-
-.aqx-ctas{ display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px; }
+.aqx-ctas{ display:flex; gap:14px; flex-wrap:wrap; margin-top:32px; }
 .aqx-btn-gold{
   display:inline-flex; align-items:center; gap:10px;
-  background:linear-gradient(135deg,#e8c97a,#d4a853 60%,#b8923f);
-  color:#0d1b2a !important; font-weight:800; font-size:15px;
-  padding:15px 28px; border:0; border-radius:10px; text-decoration:none;
-  box-shadow:0 8px 24px rgba(212,168,83,.28);
-  transition: transform .2s, box-shadow .2s;
+  background:linear-gradient(135deg,#e8c97a,#d4a853 60%,#b8923f); color:#0d1b2a !important;
+  font-weight:800; font-size:15px; padding:16px 30px; border:0; border-radius:8px; text-decoration:none;
+  box-shadow:0 10px 28px rgba(212,168,83,.3); transition:transform .2s, box-shadow .2s;
 }
-.aqx-btn-gold:hover{ transform:translateY(-2px); box-shadow:0 12px 30px rgba(212,168,83,.4); color:#0d1b2a !important; }
+.aqx-btn-gold:hover{ transform:translateY(-2px); box-shadow:0 14px 34px rgba(212,168,83,.45); color:#0d1b2a !important; }
 .aqx-btn-ghost{
-  display:inline-flex; align-items:center; gap:10px;
-  background:rgba(255,255,255,.06); color:#fff !important;
-  font-weight:700; font-size:15px; padding:15px 26px; border-radius:10px;
-  border:1px solid rgba(255,255,255,.22); text-decoration:none;
-  transition: border-color .2s, color .2s, background .2s;
+  display:inline-flex; align-items:center; gap:10px; background:rgba(255,255,255,.08);
+  color:#fff !important; font-weight:700; font-size:15px; padding:16px 28px; border-radius:8px;
+  border:1px solid rgba(255,255,255,.25); text-decoration:none; transition:border-color .2s, color .2s, background .2s;
 }
-.aqx-btn-ghost:hover{ border-color:var(--gold,#D4A853); color:var(--gold,#D4A853) !important; background:rgba(212,168,83,.08); }
+.aqx-btn-ghost:hover{ border-color:var(--gold,#D4A853); color:var(--gold,#D4A853) !important; background:rgba(212,168,83,.1); }
 
-.aqx-trust{
-  display:flex; gap:34px; margin-top:38px; padding-top:26px;
-  border-top:1px solid rgba(255,255,255,.12); flex-wrap:wrap;
-}
-.aqx-t-num{ font-size:30px; font-weight:800; color:#fff; line-height:1; font-variant-numeric:tabular-nums; }
+/* 信任条 */
+.aqx-trust{ display:flex; gap:36px; margin-top:40px; padding-top:28px; border-top:1px solid rgba(212,168,83,.25); flex-wrap:wrap; }
+.aqx-t-num{ font-size:32px; font-weight:800; color:#fff; line-height:1; font-variant-numeric:tabular-nums; }
 .aqx-t-num .aqx-suf{ color:var(--gold,#D4A853); font-size:20px; }
-.aqx-t-lab{ font-size:11.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.6); margin-top:6px; }
+.aqx-t-lab{ font-size:11.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.62); margin-top:7px; }
 
-/* ---- 右栏面板 ---- */
-.aqx-panel{
-  min-width:0;
-  background:linear-gradient(160deg, rgba(20,40,62,.62), rgba(9,21,35,.55));
-  border:1px solid rgba(212,168,83,.22);
-  border-radius:18px; padding:22px;
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 30px 80px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05);
+/* ---- 右栏：真实产品图切换 ---- */
+.aqx-show{
+  position:relative; min-width:0;
+  background:rgba(9,21,35,.55); border:1px solid rgba(212,168,83,.28); border-radius:14px;
+  padding:18px; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 30px 80px rgba(0,0,0,.45);
 }
-.aqx-phead{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.aqx-phead{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
 .aqx-ptitle{ font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--gold,#D4A853); }
-.aqx-plive{ display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.7); }
+.aqx-plive{ display:inline-flex; align-items:center; gap:7px; font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.7); }
 .aqx-dot{ width:7px; height:7px; border-radius:50%; background:#38d39f; animation:aqxPulse 1.8s infinite; }
 @keyframes aqxPulse{ 0%{box-shadow:0 0 0 0 rgba(56,211,159,.6);} 70%{box-shadow:0 0 0 8px rgba(56,211,159,0);} 100%{box-shadow:0 0 0 0 rgba(56,211,159,0);} }
 
-.aqx-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; perspective:800px; }
-.aqx-cat{
-  display:flex; align-items:center; gap:12px;
-  background:rgba(13,27,42,.5);
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:12px; padding:14px; cursor:pointer;
-  transition: transform .25s cubic-bezier(.2,.7,.3,1), border-color .25s, background .25s, box-shadow .25s;
-  transform-style:preserve-3d;
+.aqx-main{
+  position:relative; border-radius:10px; overflow:hidden; aspect-ratio:16/10;
+  background:#0d1b2a;
 }
-.aqx-cat:hover{ border-color:rgba(212,168,83,.6); background:rgba(212,168,83,.08); box-shadow:0 10px 26px rgba(0,0,0,.35); }
-.aqx-cico{ flex:0 0 auto; width:40px; height:40px; border-radius:10px; display:grid; place-items:center; background:rgba(212,168,83,.12); stroke:var(--gold,#D4A853); fill:none; stroke-width:1.6; transition:transform .25s; }
-.aqx-cat:hover .aqx-cico{ transform:scale(1.08) rotate(-3deg); }
-.aqx-cico svg{ width:22px; height:22px; }
-.aqx-ctxt b{ display:block; font-size:13.5px; font-weight:800; color:#fff; line-height:1.2; }
-.aqx-ctxt span{ display:block; font-size:11px; color:rgba(255,255,255,.6); margin-top:2px; font-family:'JetBrains Mono',ui-monospace,monospace; }
+.aqx-main img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  opacity:0; transition:opacity .6s ease, transform .8s ease; transform:scale(1.04);
+}
+.aqx-main img.on{ opacity:1; transform:scale(1); }
+.aqx-main .aqx-tag{
+  position:absolute; left:14px; bottom:14px; z-index:2;
+  background:rgba(9,21,35,.82); border:1px solid rgba(212,168,83,.4);
+  border-radius:8px; padding:8px 14px;
+}
+.aqx-main .aqx-tag b{ display:block; font-size:14px; font-weight:800; color:#fff; line-height:1.2; }
+.aqx-main .aqx-tag span{ display:block; font-size:10.5px; font-weight:700; letter-spacing:.1em; color:var(--gold,#D4A853); text-transform:uppercase; margin-top:3px; font-family:'JetBrains Mono',ui-monospace,monospace; }
 
-.aqx-pfoot{ margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,.08); overflow:hidden; height:22px; }
-.aqx-ticker{ display:flex; gap:40px; white-space:nowrap; animation:aqxTick 22s linear infinite; font-size:12px; color:rgba(255,255,255,.72); font-family:'JetBrains Mono',ui-monospace,monospace; }
+/* 缩略图切换条 */
+.aqx-thumbs{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px; }
+.aqx-thumb{
+  position:relative; border-radius:8px; overflow:hidden; cursor:pointer;
+  aspect-ratio:1/1; border:2px solid transparent; transition:border-color .2s, transform .2s;
+  background:#0d1b2a;
+}
+.aqx-thumb img{ width:100%; height:100%; object-fit:cover; }
+.aqx-thumb.on{ border-color:var(--gold,#D4A853); transform:translateY(-2px); }
+.aqx-thumb:hover{ transform:translateY(-2px); }
+
+/* 底部 ticker */
+.aqx-pfoot{ margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,.1); overflow:hidden; height:20px; }
+.aqx-ticker{ display:flex; gap:40px; white-space:nowrap; animation:aqxTick 24s linear infinite; font-size:11.5px; color:rgba(255,255,255,.72); font-family:'JetBrains Mono',ui-monospace,monospace; }
 .aqx-ticker b{ color:var(--gold,#D4A853); font-weight:700; }
 @keyframes aqxTick{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
 
-/* 光斑 + 滚动提示 */
-.aqx-glow{ position:absolute; z-index:2; pointer-events:none; width:520px; height:520px; border-radius:50%; background:radial-gradient(circle, rgba(212,168,83,.16), transparent 65%); transform:translate(-50%,-50%); opacity:0; transition:opacity .3s; }
-.aqh-hero.aqx-active:hover .aqx-glow{ opacity:1; }
-.aqx-hint{ position:absolute; left:50%; bottom:22px; transform:translateX(-50%); z-index:6; display:flex; flex-direction:column; align-items:center; gap:6px; color:rgba(255,255,255,.5); font-size:10.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+/* 滚动提示 */
+.aqx-hint{ position:absolute; left:50%; bottom:20px; transform:translateX(-50%); z-index:6; display:flex; flex-direction:column; align-items:center; gap:6px; color:rgba(255,255,255,.5); font-size:10px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
 .aqx-mouse{ width:22px; height:34px; border:1.5px solid rgba(255,255,255,.4); border-radius:11px; position:relative; }
 .aqx-mouse::after{ content:""; position:absolute; left:50%; top:6px; transform:translateX(-50%); width:3px; height:6px; border-radius:2px; background:var(--gold,#D4A853); animation:aqxWheel 1.6s infinite; }
 @keyframes aqxWheel{ 0%{opacity:1;transform:translate(-50%,0);} 100%{opacity:0;transform:translate(-50%,10px);} }
 
-/* 蓝图网格（加在 hero 自身） */
-.aqh-hero.aqx-active::after{
-  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
-  background-image:linear-gradient(rgba(212,168,83,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,83,.06) 1px,transparent 1px);
-  background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse at 60% 40%, black 20%, transparent 75%);
-  mask-image:radial-gradient(ellipse at 60% 40%, black 20%, transparent 75%);
-}
-
 @media (max-width:980px){
-  .aqx-wrap{ grid-template-columns:1fr !important; padding:80px 22px 92px; gap:30px; }
+  .aqx-wrap{ grid-template-columns:1fr !important; padding:90px 22px 90px; gap:30px; }
+  .aqx-hazard{ width:8px; }
 }
 @media (prefers-reduced-motion:reduce){
+  .aqx-bg{ animation:none; }
   .aqx-dot,.aqx-ticker,.aqx-mouse::after{ animation:none; }
 }
 
@@ -320,9 +322,10 @@ html.is-inner, html.is-inner body{scroll-snap-type:none !important;}
 <div class="aq-home">
 
 <section class="aqh-hero aqx-active">
-<div class="aqh-hero-media">
-    <picture><source type="image/webp" srcset="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-1400.jpg.webp"><img fetchpriority="high" decoding="async" src="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-1400.jpg" srcset="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-700.jpg 700w, https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-1400.jpg 1400w" sizes="100vw" alt="Aerial view of a busy container port at China's North — ships, cranes and stacked containers" width="1400" height="1120"></picture>
-  </div>
+<div class="aqx-bg" style="background-image:url('https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-factory.jpg.webp')"></div>
+<div class="aqx-scrim"></div>
+<div class="aqx-hazard-top"></div>
+<div class="aqx-hazard"></div>
 <div class="aqh-container">
  <div class="aqx-wrap" id="aqxWrap">
   <div class="aqx-left">
@@ -336,14 +339,17 @@ html.is-inner, html.is-inner body{scroll-snap-type:none !important;}
     <div><div class="aqx-t-num" data-count="30">0<span class="aqx-suf">-Day</span></div><div class="aqx-t-lab">Quality Guarantee</div></div>
    </div>
   </div>
-  <div class="aqx-panel">
+  <div class="aqx-show">
    <div class="aqx-phead"><span class="aqx-ptitle">What We Source</span><span class="aqx-plive"><span class="aqx-dot"></span>Live from North China</span></div>
-   <div class="aqx-grid"><div class="aqx-cat" tabindex="0" aria-label="Hand Protection"><div class="aqx-cico"><svg viewBox="0 0 24 24"><path d="M8 11V5a2 2 0 0 1 4 0v6M12 11V4a2 2 0 0 1 4 0v7M16 11V6a2 2 0 0 1 4 0v8a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-3a2 2 0 0 1 4 0"/></svg></div><div class="aqx-ctxt"><b>Hand Protection</b><span>EN 388</span></div></div><div class="aqx-cat" tabindex="0" aria-label="Eye & Face"><div class="aqx-cico"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="aqx-ctxt"><b>Eye & Face</b><span>ANSI Z87.1</span></div></div><div class="aqx-cat" tabindex="0" aria-label="Head Protection"><div class="aqx-cico"><svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0M2 15h20v3H2zM9 7V5a3 3 0 0 1 6 0v2"/></svg></div><div class="aqx-ctxt"><b>Head Protection</b><span>AS/NZS 1801</span></div></div><div class="aqx-cat" tabindex="0" aria-label="Hi-Vis & FR"><div class="aqx-cico"><svg viewBox="0 0 24 24"><path d="M8 3l4 2 4-2 4 3-2 4v9a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-9L4 6l4-3z"/><path d="M12 5v16M9 12h6"/></svg></div><div class="aqx-ctxt"><b>Hi-Vis & FR</b><span>EN ISO 20471</span></div></div><div class="aqx-cat" tabindex="0" aria-label="Fall Protection"><div class="aqx-cico"><svg viewBox="0 0 24 24"><path d="M12 2v6M8 8h8l-1 6H9l-1-6zM12 14v6M9 20h6M4 4l3 3M20 4l-3 3"/></svg></div><div class="aqx-ctxt"><b>Fall Protection</b><span>EN 361</span></div></div><div class="aqx-cat" tabindex="0" aria-label="Cutting Wheels"><div class="aqx-cico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div><div class="aqx-ctxt"><b>Cutting Wheels</b><span>EN 12413</span></div></div></div>
+   <div class="aqx-main">
+     <img src="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/ppe-gloves-card.jpg.webp" alt="Cut-Resistant Gloves" class="on" data-i="0"><img src="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/helmet.jpg.webp" alt="Safety Helmets" class="" data-i="1"><img src="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/harness.jpg.webp" alt="Safety Harness" class="" data-i="2"><img src="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/feat-coverall.jpg.webp" alt="FR Coveralls" class="" data-i="3">
+     <div class="aqx-tag"><b id="aqxT">Cut-Resistant Gloves</b><span id="aqxS">EN 388</span></div>
+   </div>
+   <div class="aqx-thumbs"><div class="aqx-thumb on" data-i="0" aria-label="Cut-Resistant Gloves"><img src="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/ppe-gloves-card.jpg.webp" alt="Cut-Resistant Gloves"></div><div class="aqx-thumb " data-i="1" aria-label="Safety Helmets"><img src="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/helmet.jpg.webp" alt="Safety Helmets"></div><div class="aqx-thumb " data-i="2" aria-label="Safety Harness"><img src="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/harness.jpg.webp" alt="Safety Harness"></div><div class="aqx-thumb " data-i="3" aria-label="FR Coveralls"><img src="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/feat-coverall.jpg.webp" alt="FR Coveralls"></div></div>
    <div class="aqx-pfoot"><div class="aqx-ticker"><span><b>DE</b> Cut-resistant gloves · consolidated</span><span><b>AE</b> FR coveralls · oil & gas</span><span><b>AU</b> Helmets & harnesses · mining</span><span><b>SA</b> SABER-ready docs</span><span><b>US</b> Safety glasses · private label</span><span><b>DE</b> Cut-resistant gloves · consolidated</span><span><b>AE</b> FR coveralls · oil & gas</span><span><b>AU</b> Helmets & harnesses · mining</span><span><b>SA</b> SABER-ready docs</span><span><b>US</b> Safety glasses · private label</span></div></div>
   </div>
  </div>
 </div>
-<div class="aqx-glow" id="aqxGlow"></div>
 <div class="aqx-hint"><span class="aqx-mouse"></span><span>Scroll</span></div>
 </section>
 
@@ -1224,14 +1230,27 @@ window.aqUploader=(function(){var box,bar,info,xhr=null,lastLoaded=0,lastTick=0,
 <script id="aq-hero-js">
 
 (function(){
- var hero=document.querySelector('.aqh-hero'); if(!hero) return;
  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- var glow=document.getElementById('aqxGlow');
- if(glow&&!reduce){hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();glow.style.left=(e.clientX-r.left)+'px';glow.style.top=(e.clientY-r.top)+'px';});}
- var nums=document.querySelectorAll('.aqx-t-num[data-count]');var counted=false;
- var run=function(){if(counted)return;counted=true;nums.forEach(function(el){var t=parseInt(el.getAttribute('data-count'),10);var se=el.querySelector('.aqx-suf');var suf=se?se.textContent:'';var cur=0;var step=Math.ceil(t/36);var tm=setInterval(function(){cur+=step;if(cur>=t){cur=t;clearInterval(tm);}el.innerHTML=cur+'<span class="aqx-suf">'+suf+'</span>';},28);});};
+ // product switcher
+ var imgs=[].slice.call(document.querySelectorAll('.aqx-main img'));
+ var thumbs=[].slice.call(document.querySelectorAll('.aqx-thumb'));
+ var tEl=document.getElementById('aqxT'), sEl=document.getElementById('aqxS');
+ var prods=[{"t": "Cut-Resistant Gloves", "s": "EN 388"}, {"t": "Safety Helmets", "s": "AS/NZS 1801"}, {"t": "Safety Harness", "s": "EN 361"}, {"t": "FR Coveralls", "s": "EN ISO 11612"}];
+ var cur=0, timer=null;
+ function go(i){
+   cur=i%imgs.length;
+   imgs.forEach(function(im,idx){ im.classList.toggle('on',idx===cur); });
+   thumbs.forEach(function(th,idx){ th.classList.toggle('on',idx===cur); });
+   if(tEl) tEl.textContent=prods[cur].t;
+   if(sEl) sEl.textContent=prods[cur].s;
+ }
+ function auto(){ if(reduce) return; timer=setInterval(function(){ go(cur+1); },4000); }
+ thumbs.forEach(function(th){ th.addEventListener('click',function(){ if(timer) clearInterval(timer); go(parseInt(th.getAttribute('data-i'),10)); auto(); }); });
+ auto();
+ // count up
+ var nums=[].slice.call(document.querySelectorAll('.aqx-t-num[data-count]')); var counted=false;
+ var run=function(){ if(counted)return; counted=true; nums.forEach(function(el){var t=parseInt(el.getAttribute('data-count'),10);var se=el.querySelector('.aqx-suf');var suf=se?se.textContent:'';var c=0;var step=Math.ceil(t/36);var tm=setInterval(function(){c+=step;if(c>=t){c=t;clearInterval(tm);}el.innerHTML=c+'<span class="aqx-suf">'+suf+'</span>';},28);});};
  if('IntersectionObserver' in window){var tr=document.querySelector('.aqx-trust');if(tr){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run();io.disconnect();}});},{threshold:.4});io.observe(tr);}} else run();
- if(!reduce){document.querySelectorAll('.aqx-cat').forEach(function(card){card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5;var y=(e.clientY-r.top)/r.height-.5;card.style.transform='rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateZ(14px) translateY(-3px)';});card.addEventListener('mouseleave',function(){card.style.transform='';});});}
 })();
 
 </script>
