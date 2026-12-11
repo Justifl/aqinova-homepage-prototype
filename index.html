@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AiQiNova — PPE & Safety Gear from China</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --bg-0: #0b0f16;
+  --bg-1: #111827;
+  --bg-2: #1a2332;
+  --surface: #1e293b;
+  --border: #2d3a4e;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --text-muted: #64748b;
+  --safety-orange: #ff6900;
+  --safety-orange-dim: #c2520a;
+  --brand-rose: #e11d48;
+  --brand-rose-dim: #9f1239;
+  --steel: #7c8ba1;
+  --hazard-yellow: #fbbf24;
+  --success: #10b981;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Barlow', system-ui, sans-serif;
+  background: var(--bg-0);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--safety-orange); color: var(--bg-0); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-0); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+
+/* ─── TOP BAR ─────────────────────────────────────── */
+.top-bar {
+  background: var(--hazard-yellow);
+  color: var(--bg-0);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 0.4rem 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ─── NAV ─────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition: all 0.3s;
+}
+
+nav.scrolled {
+  background: rgba(11,15,22,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav .top-bar { position: relative; }
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo span { color: var(--safety-orange); }
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.88rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.nav-links a:hover { color: var(--safety-orange); background: rgba(255,105,0,0.08); }
+
+.nav-cta {
+  background: var(--safety-orange) !important;
+  color: var(--bg-0) !important;
+  font-weight: 700 !important;
+}
+
+.nav-cta:hover { background: #ff8a33 !important; }
+
+/* ─── HERO ────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 8rem 2rem 4rem;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(225,29,72,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(255,105,0,0.06) 0%, transparent 50%),
+    var(--bg-0);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(45,58,78,0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45,58,78,0.3) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+}
+
+#particles-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--safety-orange);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 1.5rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(255,105,0,0.3);
+  border-radius: 4px;
+  background: rgba(255,105,0,0.05);
+}
+
+.hero-label::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--safety-orange);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 .line-1 { color: var(--text); display: block; }
+.hero h1 .line-2 { 
+  color: transparent; 
+  -webkit-text-stroke: 2px var(--safety-orange); 
+  display: block; 
+}
+.hero h1 .line-3 { 
+  color: var(--brand-rose); 
+  display: block; 
+}
+
+.hero-sub {
+  font-size: 1.2rem;
+  color: var(--text-dim);
+  max-width: 600px;
+  margin-bottom: 2.5rem;
+  font-weight: 400;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--safety-orange);
+  color: var(--bg-0);
+  box-shadow: 0 4px 20px rgba(255,105,0,0.3);
+}
+
+.btn-primary:hover {
+  background: #ff8a33;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255,105,0,0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--safety-orange);
+  color: var(--safety-orange);
+  background: rgba(255,105,0,0.05);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.stat-item { flex: 1; }
+
+.stat-number {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 2.8rem;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.stat-number .suffix { color: var(--safety-orange); font-size: 1.5rem; }
+
+.stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ─── HAZARD DIVIDER ──────────────────────────────── */
+.hazard-strip {
+  height: 12px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--safety-orange) 0px,
+    var(--safety-orange) 20px,
+    var(--bg-0) 20px,
+    var(--bg-0) 40px
+  );
+  opacity: 0.6;
+}
+
+/* ─── SECTIONS ────────────────────────────────────── */
+section { padding: 6rem 0; position: relative; }
+
+.section-header {
+  margin-bottom: 4rem;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--safety-orange);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 1rem;
+}
+
+.section-label::before {
+  content: '';
+  width: 20px;
+  height: 2px;
+  background: var(--safety-orange);
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  text-transform: uppercase;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.section-desc {
+  color: var(--text-dim);
+  font-size: 1.05rem;
+  margin-top: 1rem;
+  max-width: 600px;
+}
+
+/* ─── PRODUCTS GRID ───────────────────────────────── */
+#products { background: var(--bg-1); }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--safety-orange), var(--brand-rose));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.product-card:hover::before { transform: scaleX(1); }
+
+.product-card:hover {
+  border-color: rgba(255,105,0,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+.product-icon {
+  width: 56px;
+  height: 56px;
+  background: rgba(255,105,0,0.1);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.product-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.product-card p {
+  color: var(--text-dim);
+  font-size: 0.92rem;
+  margin-bottom: 1rem;
+}
+
+.product-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  padding: 0.25rem 0.5rem;
+  background: rgba(124,139,161,0.15);
+  color: var(--steel);
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ─── PROCESS / TIMELINE ──────────────────────────── */
+#process { background: var(--bg-0); }
+
+.process-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  position: relative;
+}
+
+.process-timeline::before {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--safety-orange), var(--brand-rose));
+  opacity: 0.3;
+}
+
+.process-step {
+  position: relative;
+  padding-top: 4rem;
+}
+
+.process-number {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4rem;
+  height: 4rem;
+  background: var(--bg-0);
+  border: 2px solid var(--safety-orange);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--safety-orange);
+  z-index: 2;
+}
+
+.process-step:hover .process-number {
+  background: var(--safety-orange);
+  color: var(--bg-0);
+  transform: scale(1.1);
+  transition: all 0.3s;
+}
+
+.process-step h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  color: var(--text);
+}
+
+.process-step p {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+/* ─── SERVICES TABS ───────────────────────────────── */
+#services { background: var(--bg-1); }
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 0.8rem 1.5rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover { border-color: var(--safety-orange); color: var(--text); }
+
+.tab-btn.active {
+  background: var(--safety-orange);
+  border-color: var(--safety-orange);
+  color: var(--bg-0);
+}
+
+.tab-content {
+  display: none;
+  animation: fadeIn 0.3s;
+}
+
+.tab-content.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.service-card {
+  background: var(--bg-0);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2rem;
+  transition: all 0.3s;
+}
+
+.service-card:hover {
+  border-color: rgba(225,29,72,0.3);
+  transform: translateY(-2px);
+}
+
+.service-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.service-card h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.service-card p {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+/* ─── CERTIFICATIONS ──────────────────────────────── */
+#certifications { background: var(--bg-0); }
+
+.cert-marquee {
+  overflow: hidden;
+  padding: 2rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.cert-track {
+  display: flex;
+  gap: 3rem;
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.cert-badge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  white-space: nowrap;
+  min-width: 280px;
+}
+
+.cert-badge-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(255,105,0,0.1);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.cert-badge-text h5 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.cert-badge-text span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* ─── CASE STUDIES ────────────────────────────────── */
+#cases { background: var(--bg-1); }
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.5rem;
+}
+
+.case-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.case-card:hover {
+  border-color: rgba(255,105,0,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+}
+
+.case-header {
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, rgba(255,105,0,0.05), rgba(225,29,72,0.05));
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.case-flag { font-size: 2rem; }
+
+.case-meta h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.case-meta span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--safety-orange);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.case-body {
+  padding: 1.5rem 2rem;
+}
+
+.case-body p {
+  color: var(--text-dim);
+  font-size: 0.92rem;
+  margin-bottom: 1rem;
+}
+
+.case-standards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.case-footer {
+  padding: 1rem 2rem;
+  border-top: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ─── CTA SECTION ─────────────────────────────────── */
+#cta {
+  background: linear-gradient(135deg, var(--brand-rose-dim), var(--safety-orange-dim));
+  text-align: center;
+  padding: 6rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+#cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.cta-content { position: relative; z-index: 2; }
+
+#cta h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  text-transform: uppercase;
+  color: white;
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+
+#cta p {
+  color: rgba(255,255,255,0.85);
+  font-size: 1.15rem;
+  margin-bottom: 2.5rem;
+}
+
+#cta .btn-primary {
+  background: white;
+  color: var(--bg-0);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+#cta .btn-primary:hover {
+  background: var(--bg-0);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ─── FOOTER ──────────────────────────────────────── */
+footer {
+  background: var(--bg-0);
+  border-top: 1px solid var(--border);
+  padding: 4rem 0 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand .logo { font-size: 1.8rem; margin-bottom: 1rem; display: inline-block; }
+
+.footer-brand p {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.footer-col h5 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.footer-col ul { list-style: none; }
+
+.footer-col li { margin-bottom: 0.5rem; }
+
+.footer-col a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover { color: var(--safety-orange); }
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* ─── SCROLL REVEAL ───────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── RESPONSIVE ──────────────────────────────────── */
+@media (max-width: 1024px) {
+  .process-timeline { grid-template-columns: repeat(2, 1fr); }
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero-stats { flex-direction: column; gap: 1.5rem; }
+  .process-timeline { grid-template-columns: 1fr; }
+  .process-timeline::before { display: none; }
+  .service-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 3rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="top-bar">🏭 North China Clusters · Spec Sourced Per Order · Fast Quote Turnaround</div>
+  <div class="nav-inner">
+    <a href="#" class="logo">AiQi<span>Nova</span></a>
+    <ul class="nav-links">
+      <li><a href="#products">Products</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#cases">Projects</a></li>
+      <li><a href="#certifications">Certs</a></li>
+      <li><a href="#cta" class="nav-cta">Get a Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────── -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <canvas id="particles-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-label reveal">Integrated PPE Supply Partner · China</div>
+    <h1 class="reveal">
+      <span class="line-1">One Partner.</span>
+      <span class="line-2">Every</span>
+      <span class="line-3">Protection.</span>
+    </h1>
+    <p class="hero-sub reveal">
+      AiQiNova sources industrial PPE from Northern China's manufacturing belt for importers, 
+      distributors, and safety programmes worldwide. Trial orders welcome — we consolidate to cut your freight.
+    </p>
+    <div class="hero-ctas reveal">
+      <a href="#cta" class="btn btn-primary">
+        Get a Fast Quote
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#products" class="btn btn-secondary">Explore Products</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat-item">
+        <div class="stat-number" data-target="6">0<span class="suffix">+</span></div>
+        <div class="stat-label">Product Categories</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="9">0<span class="suffix"></span></div>
+        <div class="stat-label">Sourcing Services</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="4">0<span class="suffix">-Step</span></div>
+        <div class="stat-label">QC Process</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="30">0<span class="suffix">-Day</span></div>
+        <div class="stat-label">Quality Guarantee</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-strip"></div>
+
+<!-- ── PRODUCTS ────────────────────────────────────── -->
+<section id="products">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">01 / Product Range</div>
+      <h2 class="section-title">Built For<br>The Jobsite</h2>
+      <p class="section-desc">Six core categories, each sourced from vetted factories in Hebei, Shandong, and surrounding industrial clusters.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal">
+        <div class="product-icon">🧤</div>
+        <h3>Hand Protection</h3>
+        <p>Cut-resistant, work and welding gloves — EN 388 graded</p>
+        <div class="product-tags">
+          <span class="tag">EN 388</span>
+          <span class="tag">Cut-Level C-F</span>
+          <span class="tag">PU/Nitrile</span>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon">🥽</div>
+        <h3>Eye & Face Protection</h3>
+        <p>Safety glasses, face shields and welding helmets</p>
+        <div class="product-tags">
+          <span class="tag">ANSI Z87.1</span>
+          <span class="tag">EN ISO 16321</span>
+          <span class="tag">Anti-Fog</span>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon">⛑️</div>
+        <h3>Head Protection</h3>
+        <p>Safety helmets and hard hats for construction & mining</p>
+        <div class="product-tags">
+          <span class="tag">AS/NZS 1801</span>
+          <span class="tag">EN 397</span>
+          <span class="tag">Type I/II</span>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon">🦺</div>
+        <h3>Hi-Vis & Workwear</h3>
+        <p>Hi-vis workwear, FR coveralls and protective clothing</p>
+        <div class="product-tags">
+          <span class="tag">EN ISO 20471</span>
+          <span class="tag">EN ISO 11612</span>
+          <span class="tag">FR Rated</span>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon">🪢</div>
+        <h3>Fall Protection</h3>
+        <p>Safety harnesses, lanyards and fall arrest systems</p>
+        <div class="product-tags">
+          <span class="tag">AS/NZS 1891</span>
+          <span class="tag">EN 361</span>
+          <span class="tag">Full Body</span>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-icon">⚙️</div>
+        <h3>Cutting & Abrasives</h3>
+        <p>Cutting wheels, abrasive discs for metal fabrication</p>
+        <div class="product-tags">
+          <span class="tag">EN 12413</span>
+          <span class="tag">Steel/SS</span>
+          <span class="tag">Inox Rated</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ─────────────────────────────────────── -->
+<section id="process">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">02 / How It Works</div>
+      <h2 class="section-title">Four Steps.<br>Zero Surprises.</h2>
+      <p class="section-desc">You always know what you get — from inquiry to delivery.</p>
+    </div>
+    <div class="process-timeline">
+      <div class="process-step reveal">
+        <div class="process-number">01</div>
+        <h3>Inquiry & Sourcing</h3>
+        <p>Send your spec, drawing, sample — or just a photo. We shortlist vetted factories and negotiate on your behalf.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-number">02</div>
+        <h3>Sampling & Verification</h3>
+        <p>Pre-production samples with photos and dimensions, so you verify quality before placing your order.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-number">03</div>
+        <h3>Production & QC</h3>
+        <p>Milestone updates through the run, plus a final check before shipment. SGS/BV/TÜV inspection on request.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-number">04</div>
+        <h3>Export & Delivery</h3>
+        <p>Secure export packing, complete documents, FOB/CIF/EXW — tracked until goods arrive at your door.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES TABS ───────────────────────────────── -->
+<section id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">03 / Beyond The Catalogue</div>
+      <h2 class="section-title">Nine Services.<br>One Partner.</h2>
+      <p class="section-desc">The custom, consolidation, compliance and branding work that turns a shipment into a sellable programme.</p>
+    </div>
+    
+    <div class="tabs reveal">
+      <button class="tab-btn active" data-tab="custom">Custom</button>
+      <button class="tab-btn" data-tab="logistics">Logistics</button>
+      <button class="tab-btn" data-tab="brand">Brand</button>
+      <button class="tab-btn" data-tab="compliance">Compliance</button>
+    </div>
+
+    <div class="tab-content active" id="tab-custom">
+      <div class="service-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">📐</div>
+          <h4>Custom Manufacturing</h4>
+          <p>Your drawing, made to spec. From gauge to coating, every parameter matched.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🎨</div>
+          <h4>Private Label</h4>
+          <p>Your brand on every product. Logo printing, custom packaging, branded hangtags.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🔧</div>
+          <h4>OEM Development</h4>
+          <p>New product development from concept to production-ready specification.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-logistics">
+      <div class="service-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">📦</div>
+          <h4>Bundling & Consolidation</h4>
+          <p>One PO. One shipment. Mixed SKUs consolidated to cut landed cost.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🚢</div>
+          <h4>FOB / CIF / EXW</h4>
+          <p>Flexible Incoterms. We handle export docs and freight booking.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">📋</div>
+          <h4>Export Documentation</h4>
+          <p>Complete commercial invoice, packing list, COO, and SABER support.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-brand">
+      <div class="service-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">📸</div>
+          <h4>Marketing Kit</h4>
+          <p>Photos & data sheets for your catalogue — ready to use, no watermark.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🏷️</div>
+          <h4>Branding & Labels</h4>
+          <p>Sewn-in labels, printed logos, custom colorways to match your brand.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">📊</div>
+          <h4>Product Data</h4>
+          <p>Structured product data for your e-commerce platform or ERP system.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-compliance">
+      <div class="service-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">✅</div>
+          <h4>Standard Matching</h4>
+          <p>EN 388, ANSI Z87.1, AS/NZS 2161 — matched to your market requirements.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🔍</div>
+          <h4>Third-Party Inspection</h4>
+          <p>SGS, BV or TÜV inspection arranged per order. Reports shared before shipment.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">📄</div>
+          <h4>SABER Support</h4>
+          <p>Product documentation prepared to support Saudi SABER registration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CERTIFICATIONS MARQUEE ──────────────────────── -->
+<section id="certifications">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center; margin-bottom:2rem;">
+      <div class="section-label" style="justify-content:center;">04 / Standards & Certifications</div>
+      <h2 class="section-title">Checked Before<br>Every Shipment</h2>
+      <p class="section-desc" style="margin: 1rem auto 0;">Standards matched per order. Independent inspection available on request.</p>
+    </div>
+  </div>
+  <div class="cert-marquee reveal">
+    <div class="cert-track">
+      <div class="cert-badge">
+        <div class="cert-badge-icon">🇪🇺</div>
+        <div class="cert-badge-text">
+          <h5>EU CE — EN 388</h5>
+          <span>Mechanical Risk Gloves</span>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="cert-badge-icon">🇺🇸</div>
+        <div class="cert-badge-text">
+          <h5>ANSI/ISEA Z87.1</h5>
+          <span>Eye Protection — Test Report</span>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="cert-badge-icon">🇦🇺</div>
+        <div class="cert-badge-text">
+          <h5>AS/NZS 2161</h5>
+          <span>Protective Gloves — SAI Global</span>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="cert-badge-icon">🇪🇺</div>
+        <div class="cert-badge-text">
+          <h5>EN ISO 11612</h5>
+          <span>FR Protective Clothing</span>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="cert-badge-icon">🇪🇺</div>
+        <div class="cert-badge-text">
+          <h5>EN ISO 20471</h5>
+          <span>Hi-Vis Workwear</span>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="cert-badge-icon">🇸🇦</div>
+        <div class="cert-badge-text">
+          <h5>SABER Ready</h5>
+          <span>Saudi Market Access</span>
+        </div>
+      </div>
+      <!-- duplicate for seamless loop -->
+      <div class="cert-badge">
+        <div class="cert-badge-icon">🇪🇺</div>
+        <div class="cert-badge-text">
+          <h5>EU CE — EN 388</h5>
+          <span>Mechanical Risk Gloves</span>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="cert-badge-icon">🇺🇸</div>
+        <div class="cert-badge-text">
+          <h5>ANSI/ISEA Z87.1</h5>
+          <span>Eye Protection — Test Report</span>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="cert-badge-icon">🇦🇺</div>
+        <div class="cert-badge-text">
+          <h5>AS/NZS 2161</h5>
+          <span>Protective Gloves — SAI Global</span>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="cert-badge-icon">🇪🇺</div>
+        <div class="cert-badge-text">
+          <h5>EN ISO 11612</h5>
+          <span>FR Protective Clothing</span>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="cert-badge-icon">🇪🇺</div>
+        <div class="cert-badge-text">
+          <h5>EN ISO 20471</h5>
+          <span>Hi-Vis Workwear</span>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="cert-badge-icon">🇸🇦</div>
+        <div class="cert-badge-text">
+          <h5>SABER Ready</h5>
+          <span>Saudi Market Access</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CASE STUDIES ────────────────────────────────── -->
+<section id="cases">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">05 / Recent Projects</div>
+      <h2 class="section-title">Sourced Where<br>They're Made</h2>
+      <p class="section-desc">Real orders, real factories — from Northern China to your warehouse.</p>
+    </div>
+    <div class="case-grid">
+      <div class="case-card reveal">
+        <div class="case-header">
+          <div class="case-flag">🇦🇪</div>
+          <div class="case-meta">
+            <h4>UAE — Oil & Gas</h4>
+            <span>FR Coveralls · 2025</span>
+          </div>
+        </div>
+        <div class="case-body">
+          <p>Single container — FR coveralls, hi-vis, helmets & glasses. Quantities checked per EN ISO 11612.</p>
+          <div class="case-standards">
+            <span class="tag">EN ISO 11612</span>
+            <span class="tag">EN ISO 20471</span>
+            <span class="tag">Consolidated</span>
+          </div>
+        </div>
+        <div class="case-footer">Infrastructure · Handan Cluster</div>
+      </div>
+      <div class="case-card reveal">
+        <div class="case-header">
+          <div class="case-flag">🇩🇪</div>
+          <div class="case-meta">
+            <h4>Germany — Construction</h4>
+            <span>Cut-Resistant Gloves · 2025</span>
+          </div>
+        </div>
+        <div class="case-body">
+          <p>One container, one invoice — mixed SKUs consolidated, landed cost kept down. EN 388 grades documented.</p>
+          <div class="case-standards">
+            <span class="tag">EN 388</span>
+            <span class="tag">Cut-Level C-F</span>
+            <span class="tag">Consolidated</span>
+          </div>
+        </div>
+        <div class="case-footer">Construction · Renqiu Cluster</div>
+      </div>
+      <div class="case-card reveal">
+        <div class="case-header">
+          <div class="case-flag">🇦🇺</div>
+          <div class="case-meta">
+            <h4>Australia — Mining</h4>
+            <span>Helmets & Harnesses · 2026</span>
+          </div>
+        </div>
+        <div class="case-body">
+          <p>Consolidated container — helmets & harnesses in one shipment, full export pack. AS/NZS standards confirmed.</p>
+          <div class="case-standards">
+            <span class="tag">AS/NZS 1801</span>
+            <span class="tag">AS/NZS 1891</span>
+            <span class="tag">Full Export Pack</span>
+          </div>
+        </div>
+        <div class="case-footer">Mining · Ningjin Cluster</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ─────────────────────────────────────────── -->
+<section id="cta">
+  <div class="cta-content container">
+    <h2 class="reveal">Send Us Your Spec.</h2>
+    <p class="reveal">If it's made in North China, we source it. Fast quote turnaround.</p>
+    <a href="mailto:sales@aiqinova.com" class="btn btn-primary reveal" style="font-size:1.1rem; padding:1.2rem 3rem;">
+      Get a Fast Quote
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">AiQi<span>Nova</span></a>
+        <p>Integrated PPE supply partner from Northern China. We combine vetted factory resources, production coordination, QC and export logistics as one seamless service.</p>
+        <p style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--text-muted);">sales@aiqinova.com</p>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="#">Hand Protection</a></li>
+          <li><a href="#">Eye & Face</a></li>
+          <li><a href="#">Head Protection</a></li>
+          <li><a href="#">Hi-Vis & Workwear</a></li>
+          <li><a href="#">Fall Protection</a></li>
+          <li><a href="#">Cutting & Abrasives</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Supply Chain</a></li>
+          <li><a href="#">Certifications</a></li>
+          <li><a href="#">Insights</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Buyer Tools</h5>
+        <ul>
+          <li><a href="#">Standards Guide</a></li>
+          <li><a href="#">Case Studies</a></li>
+          <li><a href="#">MOQ & Lead Time</a></li>
+          <li><a href="#">Payment Terms</a></li>
+          <li><a href="#">Shipping Options</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AiQiNova. All rights reserved.</span>
+      <span>Photos: AiQiNova or licensed stock · Illustrative only</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── NAV SCROLL ─────────────────────────────────────
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ── PARTICLES CANVAS ───────────────────────────────
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let mouse = { x: null, y: null };
+
+function resizeCanvas() {
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 0.5;
+    this.speedX = (Math.random() - 0.5) * 0.4;
+    this.speedY = (Math.random() - 0.5) * 0.4;
+    this.opacity = Math.random() * 0.4 + 0.1;
+    this.color = Math.random() > 0.7 ? '255,105,0' : '225,29,72';
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+    if (mouse.x) {
+      const dx = mouse.x - this.x;
+      const dy = mouse.y - this.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 150) {
+        this.x -= dx * 0.02;
+        this.y -= dy * 0.02;
+      }
+    }
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${this.color},${this.opacity})`;
+    ctx.fill();
+  }
+}
+
+const PARTICLE_COUNT = 60;
+for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+
+canvas.addEventListener('mousemove', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  mouse.x = e.clientX - rect.left;
+  mouse.y = e.clientY - rect.top;
+});
+canvas.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  // draw connections
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 100) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(124,139,161,${0.1 * (1 - dist / 100)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ── COUNTER ANIMATION ──────────────────────────────
+const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+const observer1 = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      const suffix = el.querySelector('.suffix');
+      const suffixText = suffix ? suffix.textContent : '';
+      let current = 0;
+      const increment = Math.ceil(target / 40);
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.innerHTML = current + `<span class="suffix">${suffixText}</span>`;
+      }, 30);
+      observer1.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+statNumbers.forEach(el => observer1.observe(el));
+
+// ── SCROLL REVEAL ──────────────────────────────────
+const revealElements = document.querySelectorAll('.reveal');
+const observer2 = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+revealElements.forEach(el => observer2.observe(el));
+
+// ── TABS ───────────────────────────────────────────
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
