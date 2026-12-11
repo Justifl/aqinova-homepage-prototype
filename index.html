@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/favicon-32.png?v=1792628521">
 <link rel="icon" type="image/png" sizes="180x180" href="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/favicon-180.png?v=1792628527">
 <link rel="apple-touch-icon" sizes="180x180" href="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/favicon-180.png?v=1792628527">
-<link rel="preload" as="image" href="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/nangong-welding.jpg" imagesrcset="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/nangong-welding.jpg 1400w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-1400.jpg" imagesrcset="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/nangong-welding.jpg 1400w" imagesizes="100vw" fetchpriority="high">
 <title>PPE &#038; Safety Gear from China &#8211; AiQiNova</title>
 <meta name='robots' content='max-image-preview:large' />
 <link rel="alternate" type="application/rss+xml" title="AiQiNova &raquo; Feed" href="https://www.aiqinova.com/feed/" />
@@ -102,6 +102,17 @@ html.is-inner, html.is-inner body{scroll-snap-type:none !important;}
 
 </style>
 
+<style id="aq-declutter">
+/* 极简大气版 · 只做减法，不删任何信息源、不加任何花活
+   1) 隐藏与大标题重复的浮动 badge（含其标准号列表）
+   2) 收掉第二句冗余段落（"Start small..." 移到别处可见性=隐藏，但 DOM 保留）
+   3) hero 标题区加最大宽度，让文字成块、留白充足 */
+.aqh-hero .aqh-hero-badge{ display:none !important; }
+.aqh-hero .aqh-hero-inner .aq2-def ~ p:not(.aq2-def){ display:none; }
+.aqh-hero .aqh-hero-inner{ max-width:760px; }
+.aqh-hero .aqh-hero-search{ max-width:560px; }
+
+</style>
 </head>
 <body class="home wp-singular page-template-default page page-id-52 wp-embed-responsive wp-theme-aiqinova-pro">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -170,7 +181,7 @@ html.is-inner, html.is-inner body{scroll-snap-type:none !important;}
 
 <section class="aqh-hero">
   <div class="aqh-hero-media">
-    <picture><source type="image/webp" srcset="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/nangong-welding.jpg.webp"><img fetchpriority="high" decoding="async" src="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/nangong-welding.jpg" srcset="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/nangong-welding.jpg 700w, https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/nangong-welding.jpg 1400w" sizes="100vw" alt="Worker in welding helmet and protective gear on a PPE production line in Northern China" width="1400" height="1120"></picture>
+    <picture><source type="image/webp" srcset="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/nangong-welding.jpg.webp"><img fetchpriority="high" decoding="async" src="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/nangong-welding.jpg" srcset="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-700.jpg 700w, https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-1400.jpg 1400w" sizes="100vw" alt="Worker in welding helmet and protective gear on a PPE production line in Northern China" width="1400" height="1120"></picture>
   </div>
   <div class="aqh-hero-badge">
     <div class="aqh-hb-slogan">One partner. Every protection.</div>
