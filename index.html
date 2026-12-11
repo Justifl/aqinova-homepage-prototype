@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/favicon-32.png?v=1792628521">
 <link rel="icon" type="image/png" sizes="180x180" href="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/favicon-180.png?v=1792628527">
 <link rel="apple-touch-icon" sizes="180x180" href="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/favicon-180.png?v=1792628527">
-<link rel="preload" as="image" href="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-1400.jpg" imagesrcset="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-700.jpg 700w, https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-1400.jpg 1400w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-1400.jpg" imagesrcset="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/nangong-welding.jpg 1400w" imagesizes="100vw" fetchpriority="high">
 <title>PPE &#038; Safety Gear from China &#8211; AiQiNova</title>
 <meta name='robots' content='max-image-preview:large' />
 <link rel="alternate" type="application/rss+xml" title="AiQiNova &raquo; Feed" href="https://www.aiqinova.com/feed/" />
@@ -102,109 +102,6 @@ html.is-inner, html.is-inner body{scroll-snap-type:none !important;}
 
 </style>
 
-<style id="aq-hero-css">
-/* 第一屏 v4 · Blaklader 式：大实拍轮播 + 粗大口号 + 极度克制
-   配色沿用 AiQiNova navy #0D1B2A + gold #D4A853（对应 Blaklader navy+yellow） */
-.aqh-hero.aqx-active{ position:relative; overflow:hidden; background:#0D1B2A; }
-.aqh-hero.aqx-active .aqh-container{ display:block !important; padding:0 !important; max-width:none !important; width:100% !important; }
-.aqh-hero.aqx-active .aqh-hero-badge{ display:none !important; }
-
-/* 全屏实拍轮播（每屏一大图，像 Blaklader slider） */
-.aqx-slide{
-  position:absolute; inset:0; z-index:0;
-  background-size:cover; background-position:center;
-  opacity:0; transition:opacity .9s ease;
-  transform:scale(1.02);
-}
-.aqx-slide.on{ opacity:1; transform:scale(1.0); }
-/* navy 渐变压暗，左侧文字区更暗保证可读 */
-.aqx-scrim{
-  position:absolute; inset:0; z-index:1; pointer-events:none;
-  background:linear-gradient(95deg, rgba(9,17,28,.9) 0%, rgba(13,27,42,.72) 38%, rgba(13,27,42,.3) 68%, rgba(13,27,42,.45) 100%);
-}
-
-/* 单一强调：左下安全黄竖条 + 顶部细黄线（克制版警示，呼应 Blaklader yellow） */
-.aqx-accent-bar{
-  position:absolute; left:0; top:0; bottom:0; width:8px; z-index:3;
-  background:#D4A853;
-}
-
-.aqx-wrap{
-  position:relative; z-index:5;
-  display:block !important;
-  width:100% !important; max-width:1240px !important;
-  margin-left:auto !important; margin-right:auto !important;
-  padding:0 48px;
-  box-sizing:border-box; flex:0 0 auto;
-  min-height:100vh;
-  display:flex !important; flex-direction:column; justify-content:center;
-}
-.aqx-wrap *{ box-sizing:border-box; }
-
-/* Blaklader 式超大口号 */
-.aqx-eyebrow{
-  display:inline-flex; align-items:center; gap:10px;
-  font-size:12.5px; font-weight:800; letter-spacing:.22em; text-transform:uppercase;
-  color:#D4A853; margin-bottom:20px;
-}
-.aqx-eyebrow::before{ content:""; width:34px; height:3px; background:#D4A853; }
-
-.aqx-h1{
-  font-family:'Inter',system-ui,sans-serif;
-  font-weight:800;
-  font-size:clamp(44px,6vw,84px);
-  line-height:0.98; color:#fff; margin:0; letter-spacing:-2.5px;
-  text-transform:uppercase;  /* Blaklader 口号多为大写 */
-  text-shadow:0 2px 30px rgba(0,0,0,.35);
-  max-width:760px;
-}
-.aqx-h1 .aqx-line{ display:block; }
-.aqx-h1 em{ font-style:normal; color:#D4A853; }
-
-.aqx-sub{
-  font-size:18px; color:rgba(255,255,255,.9); margin:26px 0 0; line-height:1.6; max-width:520px;
-  font-weight:500; text-shadow:0 1px 14px rgba(0,0,0,.3);
-}
-
-.aqx-ctas{ display:flex; gap:14px; flex-wrap:wrap; margin-top:34px; align-items:center; }
-.aqx-btn-gold{
-  display:inline-flex; align-items:center; gap:10px;
-  background:#D4A853; color:#0D1B2A !important;
-  font-weight:800; font-size:15px; letter-spacing:.02em; text-transform:uppercase;
-  padding:17px 34px; border:0; border-radius:0;  /* Blaklader 按钮多为直角/微圆，硬朗 */
-  text-decoration:none; transition:background .2s, transform .2s;
-}
-.aqx-btn-gold:hover{ background:#e8c97a; transform:translateY(-2px); color:#0D1B2A !important; }
-.aqx-btn-ghost{
-  display:inline-flex; align-items:center; gap:10px; background:transparent;
-  color:#fff !important; font-weight:800; font-size:15px; letter-spacing:.02em; text-transform:uppercase;
-  padding:17px 32px; border-radius:0; border:2px solid #fff; text-decoration:none; transition:all .2s;
-}
-.aqx-btn-ghost:hover{ border-color:#D4A853; color:#D4A853 !important; }
-
-/* 轮播指示点（Blaklader slider 式，极简） */
-.aqx-dots{ display:flex; gap:10px; margin-top:44px; align-items:center; }
-.aqx-dot-btn{
-  width:36px; height:4px; border:0; padding:0; cursor:pointer;
-  background:rgba(255,255,255,.32); border-radius:2px; transition:background .3s, width .3s;
-}
-.aqx-dot-btn.on{ background:#D4A853; width:52px; }
-
-/* 滚动提示 */
-.aqx-hint{ position:absolute; right:48px; bottom:36px; z-index:6; display:flex; align-items:center; gap:10px; color:rgba(255,255,255,.55); font-size:10.5px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; }
-.aqx-hint svg{ animation:aqxDown 1.8s infinite; }
-@keyframes aqxDown{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(5px);} }
-
-@media (max-width:980px){
-  .aqx-wrap{ padding:0 22px; }
-  .aqx-accent-bar{ width:5px; }
-}
-@media (prefers-reduced-motion:reduce){
-  .aqx-slide{ transition:none; }
-  .aqx-hint svg{ animation:none; }
-}
-
-</style>
 </head>
 <body class="home wp-singular page-template-default page page-id-52 wp-embed-responsive wp-theme-aiqinova-pro">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -271,25 +168,29 @@ html.is-inner, html.is-inner body{scroll-snap-type:none !important;}
 
 <div class="aq-home">
 
-<section class="aqh-hero aqx-active">
-<div class="aqx-slide on" style="background-image:url('https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-factory.jpg.webp')"></div><div class="aqx-slide " style="background-image:url('https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/nangong-welding.jpg.webp')"></div><div class="aqx-slide " style="background-image:url('https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/bundling.jpg.webp')"></div>
-<div class="aqx-scrim"></div>
-<div class="aqx-accent-bar"></div>
-<div class="aqh-container">
- <div class="aqx-wrap">
-  <span class="aqx-eyebrow">Integrated PPE Supply Partner · China</span>
-  <h1 class="aqx-h1" id="aqxH1">One Partner.<br><em>Every Protection.</em></h1>
-  <p class="aqx-sub" id="aqxSub">Industrial PPE &amp; safety gear, sourced direct from Northern China&rsquo;s manufacturing belt &mdash; standards matched, freight consolidated.</p>
-  <div class="aqx-ctas">
-    <a class="aqx-btn-gold" href="#cta">Get a Fast Quote</a>
-    <a class="aqx-btn-ghost" href="#featured">Browse Categories</a>
+<section class="aqh-hero">
+  <div class="aqh-hero-media">
+    <picture><source type="image/webp" srcset="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/nangong-welding.jpg.webp"><img fetchpriority="high" decoding="async" src="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/nangong-welding.jpg" srcset="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-700.jpg 700w, https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-1400.jpg 1400w" sizes="100vw" alt="Worker in welding helmet and protective gear on a PPE production line in Northern China" width="1400" height="1120"></picture>
   </div>
-  <div class="aqx-dots" id="aqxDots">
-    <button class="aqx-dot-btn on" data-i="0" aria-label="Slide 1"></button><button class="aqx-dot-btn " data-i="1" aria-label="Slide 2"></button><button class="aqx-dot-btn " data-i="2" aria-label="Slide 3"></button>
+  <div class="aqh-hero-badge">
+    <div class="aqh-hb-slogan">One partner. Every protection.</div>
   </div>
- </div>
-</div>
-<div class="aqx-hint">Scroll<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+  <div class="aqh-container">
+    <div class="aqh-hero-inner">
+      <h1>One partner for your whole safety programme.</h1>
+      <p class="aq2-def">AiQiNova sources PPE from Northern China&rsquo;s industrial belt for importers and distributors in 30+ countries.</p>
+<!-- aq2:def-home -->
+      <p style="color:rgba(255,255,255,.82);font-size:14px;font-weight:600;margin:14px 0 0;">Start small, grow with us &mdash; trial orders welcome, we consolidate to cut your freight.</p>
+      <form class="aqh-hero-search" action="/" method="get">
+        <input type="search" name="s" placeholder="Search products, standards..." aria-label="Search products">
+        <button type="submit">Search</button>
+      </form>
+      <div class="aqh-hero-chips">
+        <a href="/products/">PPE</a>
+        <a href="/buyer-tools/">Estimated Landed Cost</a>
+      </div>
+    </div>
+  </div>
 </section>
 
 
@@ -1166,28 +1067,6 @@ window.aqTs=function(cb){if(tok&&(Date.now()-tokAt)<200000){cb(tok);return;}if(t
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=aqTsOnload" async defer></script>
 <script nonce="CTMExJgRPWNlcl5zck5yaV2Eq9i4teAn">(function(){function Fn(a){a=a||0;if(a<1024)return a+" B";if(a<1048576)return(a/1024).toFixed(1)+" KB";return(a/1048576).toFixed(2)+" MB";}function Td(fd){var t=0;fd.forEach(function(v){if(v instanceof File)t+=v.size;});return t;}
 window.aqUploader=(function(){var box,bar,info,xhr=null,lastLoaded=0,lastTick=0,tickTimer=null,totalSize=0,optsRef=null,aborted=false,active=false;function ensure(){if(box)return;box=document.createElement("div");box.id="aq-upld";box.style.cssText="position:fixed;right:18px;bottom:18px;width:320px;max-width:calc(100vw-36px);background:#fff;border:1px solid #DCE2EA;border-radius:8px;box-shadow:0 12px 32px rgba(13,27,42,.18);padding:14px 16px;z-index:2147483647;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,Arial,sans-serif;font-size:13px;color:#0D1B2A;display:none;transition:opacity .25s;opacity:0;";box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="font-weight:700;">Uploading…</div><button id="aq-upld-x" type="button" style="background:none;border:none;color:#8FA3BA;cursor:pointer;font-size:18px;line-height:1;padding:0 4px;" aria-label="Hide progress">×</button></div><div style="background:#EEF2F7;border-radius:4px;height:10px;overflow:hidden;margin-bottom:8px;"><div id="aq-upld-bar" style="width:0;height:100%;background:linear-gradient(90deg,#D4A853,#E8C98B);transition:width .2s ease;"></div></div><div id="aq-upld-info" style="font-size:12px;color:#5B6472;line-height:1.45;"></div>';document.body.appendChild(box);bar=document.getElementById("aq-upld-bar");info=document.getElementById("aq-upld-info");document.getElementById("aq-upld-x").addEventListener("click",function(){hide();});}function show(){ensure();box.style.display="block";requestAnimationFrame(function(){box.style.opacity="1";});}function hide(){if(!box)return;box.style.opacity="0";setTimeout(function(){box.style.display="none";},250);}function done(){clearInterval(tickTimer);tickTimer=null;hide();xhr=null;optsRef=null;aborted=false;active=false;}function finishFail(msg){if(optsRef&&optsRef.onFail)optsRef.onFail(msg||"Upload failed");done();}function tick(){if(!xhr||!active)return;var now=Date.now(),delta=now-lastTick;if(delta<200)return;lastTick=now;var loaded=0;try{loaded=xhr.upload.loaded||0;}catch(e){return;}lastLoaded=loaded;var kb=delta>0?(loaded-lastLoaded)/1024/(delta/1000):0;if(info)info.textContent=Fn(loaded)+" / "+Fn(totalSize)+" · "+kb.toFixed(0)+" KB/s";}function send(url,fd,opts){var o=opts||{};var need=Td(fd)>30*1024;optsRef=o;aborted=false;active=true;xhr=new XMLHttpRequest();xhr.open("POST",url,true);if(need)show();lastLoaded=lastTick=Date.now();totalSize=0;tickTimer=setInterval(tick,300);xhr.upload.onprogress=function(e){if(!active)return;if(e.lengthComputable){totalSize=totalSize||e.total;var pct=Math.round(e.loaded/e.total*100);if(bar)bar.style.width=pct+"%";var now=Date.now(),delta=now-lastTick;var kb=0;if(delta>=200){kb=(e.loaded-lastLoaded)/1024/(delta/1000);lastLoaded=e.loaded;lastTick=now;}else{lastLoaded=e.loaded;}if(info)info.textContent=Fn(e.loaded)+" / "+Fn(e.total)+(delta>=200?" · "+kb.toFixed(0)+" KB/s":"");if(o.onProgress)o.onProgress(pct,e.total);}else{if(info)info.textContent=Fn(e.loaded);}};xhr.onload=function(){if(aborted){done();return;}try{var body=JSON.parse(xhr.responseText);if(xhr.status>=200&&xhr.status<300){if(o.onDone)o.onDone(body);}else{finishFail((body&&body.error)||("Server error "+xhr.status));}}catch(e){finishFail("Invalid server response");}done();};xhr.onerror=function(){if(aborted){done();return;}finishFail("Network error");done();};xhr.onabort=function(){if(!aborted){finishFail("Upload cancelled by user");}done();};xhr.ontimeout=function(){if(aborted){done();return;}finishFail("Upload timed out");done();};if(o.timeout)xhr.timeout=o.timeout;if(o.headers){for(var h in o.headers){if(o.headers.hasOwnProperty(h))xhr.setRequestHeader(h,o.headers[h]);}}try{xhr.send(fd);}catch(e){finishFail("Upload failed: "+(e.message||""));done();}}function cancel(){if(!xhr||!active)return;aborted=true;try{xhr.onload=null;xhr.onerror=null;xhr.ontimeout=null;xhr.abort();}catch(e){}finishFail("Upload cancelled");}return{send:send,cancel:cancel,active:function(){return active;}};})();})();</script>
-<script id="aq-hero-js">
-
-(function(){
- var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- var slides=[].slice.call(document.querySelectorAll('.aqx-slide'));
- var dots=[].slice.call(document.querySelectorAll('.aqx-dot-btn'));
- var h1=document.getElementById('aqxH1'), sub=document.getElementById('aqxSub');
- var H1=["One Partner.<br><em>Every Protection.</em>", "Made Where<br><em>It&rsquo;s Made.</em>", "One Container.<br><em>One Invoice.</em>"], SUB=["Industrial PPE &amp; safety gear, sourced direct from Northern China&rsquo;s manufacturing belt &mdash; standards matched, freight consolidated.", "Welding, knitting, coating, sewing &mdash; we&rsquo;re on the factory floor, so you don&rsquo;t have to be.", "Mixed SKUs consolidated into a single shipment &mdash; landed cost kept down, trial orders welcome."];
- var cur=0, timer=null;
- function go(i){
-   cur=(i+slides.length)%slides.length;
-   slides.forEach(function(s,idx){ s.classList.toggle('on',idx===cur); });
-   dots.forEach(function(d,idx){ d.classList.toggle('on',idx===cur); });
-   if(h1) h1.innerHTML=H1[cur];
-   if(sub) sub.innerHTML=SUB[cur];
- }
- function auto(){ if(reduce||slides.length<2) return; if(timer)clearInterval(timer); timer=setInterval(function(){go(cur+1);},5500); }
- dots.forEach(function(d){ d.addEventListener('click',function(){ go(parseInt(d.getAttribute('data-i'),10)); auto(); }); });
- auto();
-})();
-
-</script>
 </body>
 </html>
 <script nonce="CTMExJgRPWNlcl5zck5yaV2Eq9i4teAn">
