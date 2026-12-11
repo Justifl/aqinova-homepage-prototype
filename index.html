@@ -114,8 +114,18 @@ html.is-inner, html.is-inner body{scroll-snap-type:none !important;}
 .aqh-hero.aqx-active .aqh-hero-badge{ display:none !important; }
 
 /* 容器：完全自控定位，不受主题 max-width/absolute 影响 */
+.aqh-hero.aqx-active .aqh-container{
+  display:block !important;
+  padding:0 !important;
+  max-width:none !important;
+  width:100% !important;
+}
 .aqx-wrap{
   position:relative; z-index:5;
+  flex:0 0 auto;
+  width:100% !important;
+  max-width:1240px !important;
+  margin-left:auto !important; margin-right:auto !important;
   display:grid !important;
   grid-template-columns: 1.02fr 0.98fr !important;
   gap:44px;
@@ -309,29 +319,32 @@ html.is-inner, html.is-inner body{scroll-snap-type:none !important;}
 
 <div class="aq-home">
 
-<section class="aqh-hero">
-  <div class="aqh-hero-media">
+<section class="aqh-hero aqx-active">
+<div class="aqh-hero-media">
     <picture><source type="image/webp" srcset="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-1400.jpg.webp"><img fetchpriority="high" decoding="async" src="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-1400.jpg" srcset="https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-700.jpg 700w, https://www.aiqinova.com/wp-content/themes/aiqinova-pro/assets/home-v7/hero-1400.jpg 1400w" sizes="100vw" alt="Aerial view of a busy container port at China's North — ships, cranes and stacked containers" width="1400" height="1120"></picture>
   </div>
-  <div class="aqh-hero-badge">
-    <div class="aqh-hb-slogan">One partner. Every protection.</div>
+<div class="aqh-container">
+ <div class="aqx-wrap" id="aqxWrap">
+  <div class="aqx-left">
+   <span class="aqx-eyebrow">Integrated PPE Supply Partner · China</span>
+   <h1 class="aqx-h1"><span class="aqx-line">One Partner.</span><span class="aqx-line aqx-ghost">Every</span><span class="aqx-line"><em>Protection.</em></span></h1>
+   <p class="aqx-sub">We source industrial <b>PPE &amp; safety gear</b> from Northern China&rsquo;s manufacturing belt &mdash; matched to your market&rsquo;s standards, consolidated into one shipment, delivered with documents. <b>Trial orders welcome.</b></p>
+   <div class="aqx-ctas"><a class="aqx-btn-gold" href="#cta">Get a Fast Quote<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="aqx-btn-ghost" href="#featured">Browse Categories</a></div>
+   <div class="aqx-trust">
+    <div><div class="aqx-t-num" data-count="6">0<span class="aqx-suf">+</span></div><div class="aqx-t-lab">Product Categories</div></div>
+    <div><div class="aqx-t-num" data-count="9">0<span class="aqx-suf"></span></div><div class="aqx-t-lab">Sourcing Services</div></div>
+    <div><div class="aqx-t-num" data-count="30">0<span class="aqx-suf">-Day</span></div><div class="aqx-t-lab">Quality Guarantee</div></div>
+   </div>
   </div>
-  <div class="aqh-container">
-    <div class="aqh-hero-inner">
-      <h1>One partner for your whole safety programme.</h1>
-      <p class="aq2-def">AiQiNova sources PPE from Northern China&rsquo;s industrial belt for importers and distributors in 30+ countries.</p>
-<!-- aq2:def-home -->
-      <p style="color:rgba(255,255,255,.82);font-size:14px;font-weight:600;margin:14px 0 0;">Start small, grow with us &mdash; trial orders welcome, we consolidate to cut your freight.</p>
-      <form class="aqh-hero-search" action="/" method="get">
-        <input type="search" name="s" placeholder="Search products, standards..." aria-label="Search products">
-        <button type="submit">Search</button>
-      </form>
-      <div class="aqh-hero-chips">
-        <a href="/products/">PPE</a>
-        <a href="/buyer-tools/">Estimated Landed Cost</a>
-      </div>
-    </div>
+  <div class="aqx-panel">
+   <div class="aqx-phead"><span class="aqx-ptitle">What We Source</span><span class="aqx-plive"><span class="aqx-dot"></span>Live from North China</span></div>
+   <div class="aqx-grid"><div class="aqx-cat" tabindex="0" aria-label="Hand Protection"><div class="aqx-cico"><svg viewBox="0 0 24 24"><path d="M8 11V5a2 2 0 0 1 4 0v6M12 11V4a2 2 0 0 1 4 0v7M16 11V6a2 2 0 0 1 4 0v8a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-3a2 2 0 0 1 4 0"/></svg></div><div class="aqx-ctxt"><b>Hand Protection</b><span>EN 388</span></div></div><div class="aqx-cat" tabindex="0" aria-label="Eye & Face"><div class="aqx-cico"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="aqx-ctxt"><b>Eye & Face</b><span>ANSI Z87.1</span></div></div><div class="aqx-cat" tabindex="0" aria-label="Head Protection"><div class="aqx-cico"><svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0M2 15h20v3H2zM9 7V5a3 3 0 0 1 6 0v2"/></svg></div><div class="aqx-ctxt"><b>Head Protection</b><span>AS/NZS 1801</span></div></div><div class="aqx-cat" tabindex="0" aria-label="Hi-Vis & FR"><div class="aqx-cico"><svg viewBox="0 0 24 24"><path d="M8 3l4 2 4-2 4 3-2 4v9a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-9L4 6l4-3z"/><path d="M12 5v16M9 12h6"/></svg></div><div class="aqx-ctxt"><b>Hi-Vis & FR</b><span>EN ISO 20471</span></div></div><div class="aqx-cat" tabindex="0" aria-label="Fall Protection"><div class="aqx-cico"><svg viewBox="0 0 24 24"><path d="M12 2v6M8 8h8l-1 6H9l-1-6zM12 14v6M9 20h6M4 4l3 3M20 4l-3 3"/></svg></div><div class="aqx-ctxt"><b>Fall Protection</b><span>EN 361</span></div></div><div class="aqx-cat" tabindex="0" aria-label="Cutting Wheels"><div class="aqx-cico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div><div class="aqx-ctxt"><b>Cutting Wheels</b><span>EN 12413</span></div></div></div>
+   <div class="aqx-pfoot"><div class="aqx-ticker"><span><b>DE</b> Cut-resistant gloves · consolidated</span><span><b>AE</b> FR coveralls · oil & gas</span><span><b>AU</b> Helmets & harnesses · mining</span><span><b>SA</b> SABER-ready docs</span><span><b>US</b> Safety glasses · private label</span><span><b>DE</b> Cut-resistant gloves · consolidated</span><span><b>AE</b> FR coveralls · oil & gas</span><span><b>AU</b> Helmets & harnesses · mining</span><span><b>SA</b> SABER-ready docs</span><span><b>US</b> Safety glasses · private label</span></div></div>
   </div>
+ </div>
+</div>
+<div class="aqx-glow" id="aqxGlow"></div>
+<div class="aqx-hint"><span class="aqx-mouse"></span><span>Scroll</span></div>
 </section>
 
 
@@ -1209,83 +1222,16 @@ window.aqTs=function(cb){if(tok&&(Date.now()-tokAt)<200000){cb(tok);return;}if(t
 <script nonce="CTMExJgRPWNlcl5zck5yaV2Eq9i4teAn">(function(){function Fn(a){a=a||0;if(a<1024)return a+" B";if(a<1048576)return(a/1024).toFixed(1)+" KB";return(a/1048576).toFixed(2)+" MB";}function Td(fd){var t=0;fd.forEach(function(v){if(v instanceof File)t+=v.size;});return t;}
 window.aqUploader=(function(){var box,bar,info,xhr=null,lastLoaded=0,lastTick=0,tickTimer=null,totalSize=0,optsRef=null,aborted=false,active=false;function ensure(){if(box)return;box=document.createElement("div");box.id="aq-upld";box.style.cssText="position:fixed;right:18px;bottom:18px;width:320px;max-width:calc(100vw-36px);background:#fff;border:1px solid #DCE2EA;border-radius:8px;box-shadow:0 12px 32px rgba(13,27,42,.18);padding:14px 16px;z-index:2147483647;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,Arial,sans-serif;font-size:13px;color:#0D1B2A;display:none;transition:opacity .25s;opacity:0;";box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="font-weight:700;">Uploading…</div><button id="aq-upld-x" type="button" style="background:none;border:none;color:#8FA3BA;cursor:pointer;font-size:18px;line-height:1;padding:0 4px;" aria-label="Hide progress">×</button></div><div style="background:#EEF2F7;border-radius:4px;height:10px;overflow:hidden;margin-bottom:8px;"><div id="aq-upld-bar" style="width:0;height:100%;background:linear-gradient(90deg,#D4A853,#E8C98B);transition:width .2s ease;"></div></div><div id="aq-upld-info" style="font-size:12px;color:#5B6472;line-height:1.45;"></div>';document.body.appendChild(box);bar=document.getElementById("aq-upld-bar");info=document.getElementById("aq-upld-info");document.getElementById("aq-upld-x").addEventListener("click",function(){hide();});}function show(){ensure();box.style.display="block";requestAnimationFrame(function(){box.style.opacity="1";});}function hide(){if(!box)return;box.style.opacity="0";setTimeout(function(){box.style.display="none";},250);}function done(){clearInterval(tickTimer);tickTimer=null;hide();xhr=null;optsRef=null;aborted=false;active=false;}function finishFail(msg){if(optsRef&&optsRef.onFail)optsRef.onFail(msg||"Upload failed");done();}function tick(){if(!xhr||!active)return;var now=Date.now(),delta=now-lastTick;if(delta<200)return;lastTick=now;var loaded=0;try{loaded=xhr.upload.loaded||0;}catch(e){return;}lastLoaded=loaded;var kb=delta>0?(loaded-lastLoaded)/1024/(delta/1000):0;if(info)info.textContent=Fn(loaded)+" / "+Fn(totalSize)+" · "+kb.toFixed(0)+" KB/s";}function send(url,fd,opts){var o=opts||{};var need=Td(fd)>30*1024;optsRef=o;aborted=false;active=true;xhr=new XMLHttpRequest();xhr.open("POST",url,true);if(need)show();lastLoaded=lastTick=Date.now();totalSize=0;tickTimer=setInterval(tick,300);xhr.upload.onprogress=function(e){if(!active)return;if(e.lengthComputable){totalSize=totalSize||e.total;var pct=Math.round(e.loaded/e.total*100);if(bar)bar.style.width=pct+"%";var now=Date.now(),delta=now-lastTick;var kb=0;if(delta>=200){kb=(e.loaded-lastLoaded)/1024/(delta/1000);lastLoaded=e.loaded;lastTick=now;}else{lastLoaded=e.loaded;}if(info)info.textContent=Fn(e.loaded)+" / "+Fn(e.total)+(delta>=200?" · "+kb.toFixed(0)+" KB/s":"");if(o.onProgress)o.onProgress(pct,e.total);}else{if(info)info.textContent=Fn(e.loaded);}};xhr.onload=function(){if(aborted){done();return;}try{var body=JSON.parse(xhr.responseText);if(xhr.status>=200&&xhr.status<300){if(o.onDone)o.onDone(body);}else{finishFail((body&&body.error)||("Server error "+xhr.status));}}catch(e){finishFail("Invalid server response");}done();};xhr.onerror=function(){if(aborted){done();return;}finishFail("Network error");done();};xhr.onabort=function(){if(!aborted){finishFail("Upload cancelled by user");}done();};xhr.ontimeout=function(){if(aborted){done();return;}finishFail("Upload timed out");done();};if(o.timeout)xhr.timeout=o.timeout;if(o.headers){for(var h in o.headers){if(o.headers.hasOwnProperty(h))xhr.setRequestHeader(h,o.headers[h]);}}try{xhr.send(fd);}catch(e){finishFail("Upload failed: "+(e.message||""));done();}}function cancel(){if(!xhr||!active)return;aborted=true;try{xhr.onload=null;xhr.onerror=null;xhr.ontimeout=null;xhr.abort();}catch(e){}finishFail("Upload cancelled");}return{send:send,cancel:cancel,active:function(){return active;}};})();})();</script>
 <script id="aq-hero-js">
+
 (function(){
-  "use strict";
-  var hero = document.querySelector('.aqh-hero');
-  if(!hero) return;
-  hero.classList.add('aqx-active');
-
-  var ico = {
-    glove:'<svg viewBox="0 0 24 24"><path d="M8 11V5a2 2 0 0 1 4 0v6M12 11V4a2 2 0 0 1 4 0v7M16 11V6a2 2 0 0 1 4 0v8a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-3a2 2 0 0 1 4 0"/></svg>',
-    eye:'<svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
-    helmet:'<svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0M2 15h20v3H2zM9 7V5a3 3 0 0 1 6 0v2"/></svg>',
-    vest:'<svg viewBox="0 0 24 24"><path d="M8 3l4 2 4-2 4 3-2 4v9a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-9L4 6l4-3z"/><path d="M12 5v16M9 12h6"/></svg>',
-    harness:'<svg viewBox="0 0 24 24"><path d="M12 2v6M8 8h8l-1 6H9l-1-6zM12 14v6M9 20h6M4 4l3 3M20 4l-3 3"/></svg>',
-    wheel:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>'
-  };
-  var cats=[
-    {k:'glove',t:'Hand Protection',s:'EN 388'},
-    {k:'eye',t:'Eye & Face',s:'ANSI Z87.1'},
-    {k:'helmet',t:'Head Protection',s:'AS/NZS 1801'},
-    {k:'vest',t:'Hi-Vis & FR',s:'EN ISO 20471'},
-    {k:'harness',t:'Fall Protection',s:'EN 361'},
-    {k:'wheel',t:'Cutting Wheels',s:'EN 12413'}
-  ];
-  var ticks=['<b>DE</b> Cut-resistant gloves · consolidated','<b>AE</b> FR coveralls · oil & gas','<b>AU</b> Helmets & harnesses · mining','<b>SA</b> SABER-ready docs','<b>US</b> Safety glasses · private label'];
-  var catHTML=cats.map(function(c){return '<div class="aqx-cat" tabindex="0" aria-label="'+c.t+'"><div class="aqx-cico">'+ico[c.k]+'</div><div class="aqx-ctxt"><b>'+c.t+'</b><span>'+c.s+'</span></div></div>';}).join('');
-  var tickHTML=ticks.concat(ticks).map(function(t){return '<span>'+t+'</span>';}).join('');
-
-  var wrap=document.createElement('div');
-  wrap.className='aqx-wrap';
-  wrap.innerHTML=
-    '<div class="aqx-left">'
-    +'<span class="aqx-eyebrow">Integrated PPE Supply Partner · China</span>'
-    +'<h1 class="aqx-h1">'
-      +'<span class="aqx-line">One Partner.</span>'
-      +'<span class="aqx-line aqx-ghost">Every</span>'
-      +'<span class="aqx-line"><em>Protection.</em></span>'
-    +'</h1>'
-    +'<p class="aqx-sub">We source industrial <b>PPE &amp; safety gear</b> from Northern China&rsquo;s manufacturing belt &mdash; matched to your market&rsquo;s standards, consolidated into one shipment, delivered with documents. <b>Trial orders welcome.</b></p>'
-    +'<div class="aqx-ctas">'
-      +'<a class="aqx-btn-gold" href="#cta">Get a Fast Quote<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>'
-      +'<a class="aqx-btn-ghost" href="#featured">Browse Categories</a>'
-    +'</div>'
-    +'<div class="aqx-trust">'
-      +'<div><div class="aqx-t-num" data-count="6">0<span class="aqx-suf">+</span></div><div class="aqx-t-lab">Product Categories</div></div>'
-      +'<div><div class="aqx-t-num" data-count="9">0<span class="aqx-suf"></span></div><div class="aqx-t-lab">Sourcing Services</div></div>'
-      +'<div><div class="aqx-t-num" data-count="30">0<span class="aqx-suf">-Day</span></div><div class="aqx-t-lab">Quality Guarantee</div></div>'
-    +'</div>'
-    +'</div>'
-    +'<div class="aqx-panel">'
-      +'<div class="aqx-phead"><span class="aqx-ptitle">What We Source</span><span class="aqx-plive"><span class="aqx-dot"></span>Live from North China</span></div>'
-      +'<div class="aqx-grid">'+catHTML+'</div>'
-      +'<div class="aqx-pfoot"><div class="aqx-ticker">'+tickHTML+'</div></div>'
-    +'</div>';
-
-  // 移除主题原有的 inner 与 badge，避免与网格冲突
-  var oi=hero.querySelector('.aqh-hero-inner'); if(oi) oi.remove();
-  var ob=hero.querySelector('.aqh-hero-badge'); if(ob) ob.remove();
-  // 插到 media 之上（appendChild 即可，z-index 已控）
-  hero.appendChild(wrap);
-
-  var glow=document.createElement('div'); glow.className='aqx-glow'; hero.appendChild(glow);
-  var hint=document.createElement('div'); hint.className='aqx-hint'; hint.innerHTML='<span class="aqx-mouse"></span><span>Scroll</span>'; hero.appendChild(hint);
-
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduce){
-    hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();glow.style.left=(e.clientX-r.left)+'px';glow.style.top=(e.clientY-r.top)+'px';});
-  }
-  // 计数
-  var nums=wrap.querySelectorAll('.aqx-t-num[data-count]'); var counted=false;
-  var run=function(){ if(counted)return; counted=true; nums.forEach(function(el){var t=parseInt(el.getAttribute('data-count'),10);var se=el.querySelector('.aqx-suf');var suf=se?se.textContent:'';var cur=0;var step=Math.ceil(t/36);var tm=setInterval(function(){cur+=step;if(cur>=t){cur=t;clearInterval(tm);}el.innerHTML=cur+'<span class="aqx-suf">'+suf+'</span>';},28);}); };
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run();io.disconnect();}});},{threshold:.4});io.observe(wrap.querySelector('.aqx-trust'));} else run();
-  // 3D 倾斜
-  if(!reduce){
-    wrap.querySelectorAll('.aqx-cat').forEach(function(card){
-      card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5;var y=(e.clientY-r.top)/r.height-.5;card.style.transform='rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateZ(14px) translateY(-3px)';});
-      card.addEventListener('mouseleave',function(){card.style.transform='';});
-    });
-  }
+ var hero=document.querySelector('.aqh-hero'); if(!hero) return;
+ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var glow=document.getElementById('aqxGlow');
+ if(glow&&!reduce){hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();glow.style.left=(e.clientX-r.left)+'px';glow.style.top=(e.clientY-r.top)+'px';});}
+ var nums=document.querySelectorAll('.aqx-t-num[data-count]');var counted=false;
+ var run=function(){if(counted)return;counted=true;nums.forEach(function(el){var t=parseInt(el.getAttribute('data-count'),10);var se=el.querySelector('.aqx-suf');var suf=se?se.textContent:'';var cur=0;var step=Math.ceil(t/36);var tm=setInterval(function(){cur+=step;if(cur>=t){cur=t;clearInterval(tm);}el.innerHTML=cur+'<span class="aqx-suf">'+suf+'</span>';},28);});};
+ if('IntersectionObserver' in window){var tr=document.querySelector('.aqx-trust');if(tr){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run();io.disconnect();}});},{threshold:.4});io.observe(tr);}} else run();
+ if(!reduce){document.querySelectorAll('.aqx-cat').forEach(function(card){card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5;var y=(e.clientY-r.top)/r.height-.5;card.style.transform='rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateZ(14px) translateY(-3px)';});card.addEventListener('mouseleave',function(){card.style.transform='';});});}
 })();
 
 </script>
